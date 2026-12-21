@@ -31,22 +31,37 @@ function Assert-TestInstallation {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing: $path" }
     }
     if ((Get-Item -LiteralPath $target).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected install link' }
-    $shell = New-Object -ComObject WScript.Shell
+    # Read Unicode .lnk names through Explorer. WScript.Shell can return an
+    # empty TargetPath on hosts whose system code page cannot encode the name.
+    $shell = New-Object -ComObject Shell.Application
     foreach ($link in $shortcuts) {
-        if ($shell.CreateShortcut($link).TargetPath -ne $app) { throw 'Shortcut target mismatch' }
+        $folder = $shell.NameSpace([IO.Path]::GetDirectoryName($link))
+        $entry = $folder.ParseName([IO.Path]::GetFileName($link))
+        if (-not $entry.IsLink) { throw "Not a Windows shortcut: $link" }
+        $destination = $entry.GetLink.Path
+        if (-not $destination -or -not (Test-Path -LiteralPath $destination -PathType Leaf)) {
+            throw "Invalid shortcut: $link -> '$destination', expected '$app'"
+        }
+        # Resolve short and long Windows names before comparing the executable.
+        node -e "const fs=require('node:fs'); const [a,b]=process.argv.slice(1).map(p=>fs.realpathSync.native(p).toLowerCase()); if(a!==b)process.exit(1)" $destination $app
+        if ($LASTEXITCODE) { throw "Shortcut mismatch: $link -> '$destination', expected '$app'" }
+        Write-Output "Verified shortcut: $link -> $destination"
     }
 }
 # NSIS requires the unquoted /D argument last, including when the path contains spaces.
+Write-Output 'Clean installation and removal of current build'
 Invoke-TestInstaller $new.Path "/S /currentuser /D=$target"
 Assert-TestInstallation
 Invoke-TestInstaller $uninstaller '/S /currentuser'
 foreach ($path in $expected) {
     if (Test-Path -LiteralPath $path) { throw "Fresh uninstall left $path" }
 }
+Write-Output 'Install 0.9.8 and prepare an example library'
 Invoke-TestInstaller $old.Path "/S /currentuser /D=$target"
 Assert-TestInstallation
 node scripts/test-setup.mjs --seed $app
 if ($LASTEXITCODE) { throw 'Failed to prepare 0.9.8' }
+Write-Output 'Upgrade in place and verify example library and credentials'
 Invoke-TestInstaller $new.Path "/S /currentuser /D=$target"
 Assert-TestInstallation
 node scripts/test-setup.mjs --verify $app
