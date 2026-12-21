@@ -5,9 +5,9 @@
 <p align="center">Personal knowledge in Markdown, with answers you can trace back to your files.<br>
 Windows x64 · 0.9.9 beta · Simplified Chinese UI · MIT</p>
 
-<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases">Download for Windows x64</a></strong> · <a href="docs/windows.md">Installation guide (Chinese)</a></p>
+<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.9/LLM-Wiki-0.9.9-x64-Setup.exe">Download for Windows x64 · 0.9.9 Beta</a></strong> · <a href="docs/windows.md">Installation guide (Chinese)</a></p>
 
-Look under Assets for a file ending in `-x64-Setup.exe`. If only source archives appear, no installer is available for that release. Test installers are unsigned. Keep your library outside the installation directory and back it up before upgrading. Use Settings → About to check manually for updates.
+See the [release notes and SHA-256 checksums](https://github.com/zjbyxy/zhiyu-wiki/releases/tag/v0.9.9) and [third-party notices](licenses/DISTRIBUTION.md). Test installers are unsigned. Keep your library outside the installation directory and back it up before upgrading. Use Settings → About to check manually for updates.
 
 [中文首页](README.md) · [Release notes](docs/releases/v0.9.8.md) · [Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
@@ -27,7 +27,7 @@ npm run build
 npm start
 ```
 
-The Windows installer is an unsigned test build. Installation, upgrades and removal on a clean Windows system still need verification.
+The Windows installer is an unsigned test build. Automated checks cover installation, upgrading from 0.9.8, and removal on a disposable Windows runner.
 
 ## Try it without an API key
 

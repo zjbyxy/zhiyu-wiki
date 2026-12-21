@@ -5,7 +5,7 @@
 <p align="center"><strong>问答能查到出处，笔记能带走。</strong><br>
 Windows x64 · 0.9.9 测试版 · 中文界面 · MIT</p>
 
-<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases">⬇ Windows x64 下载与版本列表</a></strong>　·　<a href="docs/windows.md">安装与升级指南</a><br>在 Assets 中找 x64-Setup.exe。仅有源码时，请等待安装包发布。</p>
+<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.9/LLM-Wiki-0.9.9-x64-Setup.exe">⬇ 下载 Windows x64 安装包 · 0.9.9 Beta</a></strong>　·　<a href="docs/windows.md">安装与升级指南</a><br>未签名测试版 · <a href="https://github.com/zjbyxy/zhiyu-wiki/releases/tag/v0.9.9">版本说明和校验文件</a></p>
 
 <p align="center"><a href="README.en.md">English</a> · <a href="#快速开始">快速开始</a> · <a href="docs/releases/v0.9.8.md">首发说明</a> · <a href="ROADMAP.md">路线图</a> · <a href="MODEL_PROVIDERS.md">模型配置</a> · <a href="PRIVACY.md">数据与隐私</a> · <a href="CHANGELOG.md">版本记录</a> · <a href="CONTRIBUTING.md">参与开发</a></p>
 
@@ -43,7 +43,7 @@ Windows x64 · 0.9.9 测试版 · 中文界面 · MIT</p>
 
 ## 安装与构建
 
-**测试安装包**　如果已有 `LLM-Wiki-0.9.9-x64-Setup.exe`，可先用 `Get-FileHash .\LLM-Wiki-0.9.9-x64-Setup.exe` 对照同版 `SHA256SUMS.txt`。当前安装包未签名，尚未完成干净 Windows 安装和升级验收。请仅使用可信来源。0.9.8 起使用中文名「知隅」。应用 ID、程序文件名和配置位置沿用 LLM Wiki。
+**测试安装包**　如果已有 `LLM-Wiki-0.9.9-x64-Setup.exe`，可先用 `Get-FileHash .\LLM-Wiki-0.9.9-x64-Setup.exe` 对照同版 `SHA256SUMS.txt`。当前安装包未签名，Windows 可能提示未知发布者。已在独立 Windows 环境自动验证安装、升级与卸载。请仅使用可信来源。0.9.8 起使用中文名「知隅」。应用 ID、程序文件名和配置位置沿用 LLM Wiki。
 
 **从源码运行**　使用 Windows x64、Node.js 26 和 npm，在项目根目录执行以下命令。首次下载依赖和 Electron 运行时需要联网。
 
@@ -136,4 +136,4 @@ npm run dist
 
 `npm run test:ui` 启动独立的 Electron 测试窗口，使用独立临时知识库和本机模拟模型服务，不接触真实知识库。测试截图和结果位于 `test-results/`。`npm run test:ui:browser` 是使用真实业务服务的浏览器替代验证，不能代替 Electron IPC 测试。
 
-正式分发 Windows 安装包前，还需完成签名和全新系统验证。问答回归使用模拟模型，真实效果和费用需要另行评估。
+[Windows 组件许可与对应源码](licenses/DISTRIBUTION.md)随测试版一同提供。问答回归使用模拟模型，真实效果和费用需要另行评估。

@@ -5,7 +5,7 @@
 - 安装和卸载向导改为简体中文，提示先保存工作、退出旧版和单独存放知识库。检测到客户端仍在运行时可重试或取消。
 - 欢迎页可直接试用离线审阅。模型设置可查询本机 Ollama 的聊天模型，保留云端预设与手动填写。
 - 在「设置 → 关于」手动检查 GitHub 更新，区分测试版、源码与可安装的 Windows 版本。
-- 增加跨版本配置与知识库测试，补充原生组件清单及[安装指南](docs/windows.md)。未签名测试包需单独批准发布。
+- 增加跨版本配置与知识库测试，补充原生组件清单及[安装指南](docs/windows.md)。[Windows x64 测试安装包](https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.9/LLM-Wiki-0.9.9-x64-Setup.exe)尚未签名。
 
 ## 0.9.8 知隅 · LLM Wiki
 

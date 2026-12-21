@@ -35,6 +35,7 @@ jobs:
       - run: npm run test:embeddings
       - run: node scripts/test-management.mjs
       - run: npm run dist
+      - run: node scripts/check-distribution.mjs
       - run: node scripts/smoke.mjs --packaged
       - run: node scripts/test-chat.mjs --packaged
       - run: node scripts/test-backup.mjs --packaged

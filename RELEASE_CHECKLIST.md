@@ -4,9 +4,10 @@
 - [x] 150 项自动测试。用 0.9.8 打包版和隔离配置建库并保存虚构密钥，0.9.9 读取原最近库，比较 Markdown 摘要并用模拟接口验证解密后的凭据。命令为 `node scripts/test-setup.mjs --previous --packaged`，需要保留两版解包目录。
 - [x] 打包版测试离线审阅、手动版本检查、本机模型选择、模型预设、备份恢复、库管理和主流程。模型和更新请求使用模拟响应。
 - [x] 核对包内 Electron 和 Chromium 声明、app.asar 内的原生模块与第三方清单。生成脚本读取 Windows x64 原生组件 SBOM，共 144 项，其中 9 项未列明许可。
-- [ ] 复核 skia.win32-x64-msvc.node、canvas、skia-fontations、anstyle、clap、clap_builder、clap_lex、cxxbridge-cmd、strsim。区分构建工具和实际分发部分，补齐所需许可、归属及其他材料。核对 Skia、字体、图像编解码与 ICU 相关组件。不可只凭 npm 顶层 MIT 声明认定已完成。
-- [ ] 推送获准后，在 GitHub 托管的 Windows 临时机执行 `scripts/test-install.ps1`。检查全新安装、桌面和开始菜单、0.9.8 覆盖升级、凭据、卸载后配置和库文件。另行手工核对中文路径、运行中重试与取消、普通权限和系统提示。
-- [ ] 公开安装包前确认未签名测试版发布授权。上传后用独立设备下载验证，再添加对应版本的直链。
+- [x] 以 1.2.1 对应的仓库提交、Skia 子模块、12 条 DEPS 记录和 129 个 SHA-256 匹配的 Rust 源码包核对清单（含构建工具）。9 个缺失项的依据见 [组件说明](licenses/DISTRIBUTION.md)，原生组件正文见 [Windows 署名清单](licenses/WINDOWS-NOTICES.txt)。本次为工程复核。
+- [x] [GitHub Windows 安装测试](https://github.com/zjbyxy/zhiyu-wiki/actions/runs/50822570941)验证桌面和开始菜单、0.9.8 覆盖升级、加密测试凭据、卸载后配置和库文件。安装范围为当前用户，静默执行。
+- [x] 发布范围为未签名的 Windows x64 Beta。发布时附带应用源码、组件源码及 SHA-256。发布后核对公开链接与下载字节。
+- [ ] 手工验证不同系统的交互式安装、运行中重试与取消、企业策略和系统提示。签名留待后续版本。
 
 此文件区分本机验证与公开发行前仍需完成的检查。源码仓库公开与签名安装包正式发行是不同步骤。
 

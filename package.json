@@ -70,7 +70,8 @@
       "package.json",
       "LICENSE",
       "THIRD_PARTY_NOTICES.md",
-      "PRIVACY.md"
+      "PRIVACY.md",
+      "!node_modules/pdfjs-dist/standard_fonts/LiberationSans*.ttf"
     ],
     "asar": true,
     "win": {
@@ -109,6 +110,18 @@
           "wiki/index.md",
           "wiki/log.md",
           "wiki/summaries/从资料到知识.md"
+        ]
+      }
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      {
+        "from": "licenses",
+        "to": ".",
+        "filter": [
+          "WINDOWS-NOTICES.txt",
+          "DISTRIBUTION.md"
         ]
       }
     ]

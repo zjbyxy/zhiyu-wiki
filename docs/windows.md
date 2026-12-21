@@ -2,6 +2,8 @@
 
 ## 下载哪个文件
 
+[下载 0.9.9 Beta 安装包](https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.9/LLM-Wiki-0.9.9-x64-Setup.exe)。此版本未签名。
+
 打开 [知隅官方发布页](https://github.com/zjbyxy/zhiyu-wiki/releases)，展开对应版本的 **Assets**。Windows x64 用户选择以 `-x64-Setup.exe` 结尾的文件。安装版内置运行环境，无需安装 Node.js、Git 或 Ollama。
 
 如果只看到 Source code 或源码压缩包，这个版本还没有可直接安装的程序。请等安装包发布，或参考[从源码运行](../README.md#安装与构建)。
