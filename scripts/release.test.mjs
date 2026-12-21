@@ -86,6 +86,8 @@ test('首页、路线图和首发说明中的本地链接均指向公开文件',
 });
 
 test('Windows 验证工作流只读，不保留检出凭据或自动上传产物',()=>{
+  const {scripts}=JSON.parse(fs.readFileSync('package.json','utf8'));
+  assert.match(scripts.dist,/electron-builder\b.*--publish never$/);
   const workflow=fs.readFileSync('.github/workflows/windows.yml','utf8');
   assert.match(workflow,/contents:\s*read\b/);
   assert.match(workflow,/persist-credentials:\s*false\b/);

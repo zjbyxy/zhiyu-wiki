@@ -16,7 +16,7 @@
     "preview:docs": "node scripts/preview-docs.mjs",
     "test:ui:browser": "node scripts/smoke.mjs --browser",
     "test:packaged": "node scripts/smoke.mjs --packaged",
-    "dist": "npm run build && npm run notices && npm run check:source && electron-builder --win nsis --x64",
+    "dist": "npm run build && npm run notices && npm run check:source && electron-builder --win nsis --x64 --publish never",
     "test:graph": "node scripts/test-graph.mjs",
     "bench:chat": "node scripts/benchmark-chat.mjs --check",
     "test:chat": "node scripts/test-chat.mjs",
