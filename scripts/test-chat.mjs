@@ -143,8 +143,11 @@ try{
  assert.equal(await page.locator('.answer-history button').count(),1);
  await page.locator('.answer-history button').first().click();
  await page.getByRole('heading',{name:'办公楼',exact:true}).waitFor();
- await page.locator('.answer-history button').filter({hasText:'检索方法有哪些？'}).first().click();
- await page.getByText('复制回答',{exact:true}).first().waitFor();
+ // Two conversations have the same title. The streaming fixture has one turn.
+ const withDraft=page.locator('.answer-history button').filter({hasText:'检索方法有哪些？'}).filter({hasText:/1 轮/});
+ await withDraft.click();
+ await page.locator('.conversation-turn .markdown').filter({hasText:'完整回答'}).waitFor();
+ assert.equal((await invoke('intelligence.state')).activeConversationId,state.activeConversationId);
  assert.equal(await page.getByLabel('问答输入').inputValue(),'草稿保留');
  await page.getByLabel('流式回答',{exact:true}).uncheck();
  state=await send('第二种有什么缺点？');assert.equal(state.job.status,'completed');
