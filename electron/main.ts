@@ -1,3 +1,4 @@
+import {checkUpdates,discoverChatModels,releasesPage} from './updates';
 import { app, BrowserWindow, ipcMain, dialog, safeStorage, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -178,6 +179,9 @@ const actions: Record<string, (args: any) => any> = {
     if(lastTransfer?.operation!=='restore')throw Error('请先恢复一份备份');
     return openLibrary(lastTransfer.folder);
   },
+  'updates.check': (input) => checkUpdates(app.getVersion(),input?.beta === true),
+  'updates.open': () => shell.openExternal(releasesPage),
+  'ollama.discover': () => discoverChatModels(),
   boot: () => ({ recent: config.recent, settings: publicConfig(), version: app.getVersion() }),
   'library.choose': async ({ create }: { create: boolean }) => { const r = await dialog.showOpenDialog(win, { title: create ? '选择一个空文件夹作为新知识库' : '打开含 wiki 文件夹的知识库', properties: ['openDirectory', 'createDirectory'] }); return r.canceled ? null : openLibrary(r.filePaths[0], create); },
   'library.example': async () => {

@@ -8,7 +8,7 @@ import {wikiTargets} from './wiki-links';
 import './review.css';
 
 type ReviewProps={
-  task:Task;pages:Page[];changes:Change[];demo:boolean;dirty:boolean;busy:boolean;
+  task:Task;pages:Page[];changes:Change[];demo:boolean;fromWelcome?:boolean;dirty:boolean;busy:boolean;
   update:(index:number,patch:Pick<Change,'after'>|Pick<Change,'accepted'>)=>void;
   back:()=>void;save:()=>void;commit:()=>void;retry:()=>void;reset:()=>void;
   render:(content:string,follow:(path:string)=>void)=>React.ReactNode;
@@ -42,7 +42,7 @@ function SourceText({doc}:{doc:Extracted}){
   </>;
 }
 
-export function Review({task,pages,changes,demo,dirty,busy,update,back,save,commit,retry,reset,render}:ReviewProps){
+export function Review({task,pages,changes,demo,fromWelcome,dirty,busy,update,back,save,commit,retry,reset,render}:ReviewProps){
   const [index,setIndex]=useState(0),[mode,setMode]=useState<keyof typeof modes>('diff');
   const [filter,setFilter]=useState<keyof typeof filters>('all');
   const [context,setContext]=useState<Context>();
@@ -95,7 +95,7 @@ export function Review({task,pages,changes,demo,dirty,busy,update,back,save,comm
   const visibleFilter=tabs[filter].includes(index)?filter:'all';
   return <main className="rv-shell">
     <header className="rv-bar">
-      <button disabled={locked} className="text-button" onClick={back}>← 返回任务列表</button>
+      <button disabled={locked} className="text-button" onClick={back}>← {fromWelcome?'返回欢迎页':'返回任务列表'}</button>
       {demo?<strong className="rv-demo">示例 · 不写入知识库</strong>:<span>{task.kind==='ingest'?'资料整理':'跨资料专题'} · {task.sources.length} 份资料</span>}
       <span className="spacer"/>
       <span>已接受 <b>{accepted}</b> / {changes.length} 页</span>

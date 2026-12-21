@@ -1,3 +1,4 @@
+import {UpdatePanel} from './setup';
 import {VisionSettings} from './vision-settings';
 import type {Evidence} from './intelligence-types';
 import {SourcePreview} from './source-preview';
@@ -189,7 +190,12 @@ function App() {
             <Icon name="file"/><strong>用示例资料体验（无需密钥）</strong><small>选一个空文件夹，体验阅读、搜索和双链。</small>
           </button>
         </div>
-        <button className="text-button" onClick={()=>{setSettingsTab('backup');navigate('settings');}}>从备份恢复</button>
+        <div className="welcome-actions">
+          <button className="text-button" onClick={()=>openReview(exampleTask)}>离线体验审阅</button>
+          <button className="text-button" onClick={()=>{setSettingsTab('model');navigate('settings');}}>{saved.model?'模型设置':'连接聊天模型'}</button>
+          <button className="text-button" onClick={()=>{setSettingsTab('backup');navigate('settings');}}>从备份恢复</button>
+          <button className="text-button" onClick={()=>{setSettingsTab('about');navigate('settings');}}>版本与更新</button>
+        </div>
         <RecentLibraries roots={boot?.recent||[]} onOpen={openRecent} onForget={root=>void forgetLibrary(root)}/>
       </main>}
 
@@ -198,7 +204,7 @@ function App() {
       {tab==='agent'&&<AgentChat drafts={chatDrafts.current} key={lib?.root} lib={lib} model={ready?saved.model:''} configure={()=>configure('agent')} ensureModel={()=>ensureModel('agent')} draft={askDraft} setDraft={setAskDraft} onOpen={(p,source)=>{if(!source||p.startsWith('wiki/'))void link(p);else void run('定位原文',async()=>{const doc=await api('source.preview',{path:p});setCitation(source);setPreview(doc);});}}/>}
       {tab==='graph'&&<GraphView lib={lib} onOpen={openPage} onOpenSource={s=>void run('打开原文',()=>api('source.open',{path:s.path}))}/>}
       {tab==='evaluate'&&<EvaluationCenter key={lib?.root} lib={lib} reportId={evaluationReportId}/>}
-      {!lib&&['library','sources','tasks'].includes(tab)&&<div className="empty"><h2>先打开一个知识库</h2><p>知识文件保存在你的本地文件夹中。</p><div className="button-group"><button className="button primary" onClick={()=>void choose(true)}>创建新知识库</button><button className="button" onClick={()=>void choose(false)}>打开已有知识库</button></div></div>}
+      {!lib&&!demo&&['library','sources','tasks'].includes(tab)&&<div className="empty"><h2>先打开一个知识库</h2><p>知识文件保存在你的本地文件夹中。</p><div className="button-group"><button className="button primary" onClick={()=>void choose(true)}>创建新知识库</button><button className="button" onClick={()=>void choose(false)}>打开已有知识库</button></div></div>}
       {tab==='library'&&lib&&<div className="wiki-page"><Stats items={[["知识页",lib.pages.length],["来源资料",lib.sources.length],["双链引用",lib.pages.reduce((n,p)=>n+p.links.length,0)],["待审阅",reviewCount]]}/><div className="library-layout"><aside className="page-list"><div className="panel-title"><strong>全部页面</strong><span className="pill">{lib.pages.length}</span></div><label className="search-box"><Icon name="search" size={17}/><input aria-label="搜索知识库" placeholder="搜索标题与正文…" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')}>×</button>}</label><div className="category-filters">{[['all','全部'],['concepts','概念'],['syntheses','综述'],['summaries','精读'],['entities','实体']].map(([id,label])=><button key={id} className={pageCategory===id?'active':''} onClick={()=>setPageCategory(id)}>{label}</button>)}</div><div className="page-items">{query&&<div className="nav-label">{results?.length||0} 个搜索结果</div>}{(results||lib.pages).filter(p=>pageCategory==='all'||p.path.split('/')[1]===pageCategory).map(p=><button className={pagePath===p.path?'page-item selected':'page-item'} key={p.path} onClick={()=>openPage(p)}><Icon name="file" size={17}/><span>{p.title}<small>{category[p.path.split('/')[1]]||'总览'} · {p.path.split('/').pop()}</small></span></button>)}{results?.length===0&&<div className="empty-small">没有找到相关页面</div>}</div><button className="list-footer" onClick={()=>void api('library.reveal')}><Icon name="sources" size={16}/>在文件夹中查看</button></aside>
         <section className="reader"><div className="reader-toolbar"><span className="mono muted">{page?.path||'选择页面'}</span>{page&&<div className="button-group">{editing?<><button className="button" onClick={()=>setEditing(false)}>取消编辑</button><button className="button primary" onClick={()=>void run('保存页面',async()=>{setLib(await api('page.save',{path:page.path,content:edit,baseHash:editHash}));setEditing(false);setNotice('页面已保存，索引和日志已同步');})}>保存修改</button></>:<button className="button" disabled={!/^wiki\/(concepts|entities|summaries|syntheses)\//.test(page.path)} onClick={()=>{setEdit(page.content);setEditHash(page.hash);setEditing(true);}}>编辑页面</button>}</div>}</div>
         {page?editing?<textarea className="editor full" aria-label="编辑页面正文" value={edit} onChange={e=>setEdit(e.target.value)} spellCheck={false}/>:<div className="reader-scroll"><article className="markdown"><div className="document-kicker">{category[page.path.split('/')[1]]||'知识库导航'}<span>·</span>本地 Markdown</div>{renderMarkdown(page.content)}</article><section className="article-evidence"><h4>来源证据</h4><div className="evidence-cards">{lib.sources.filter(s=>page.content.includes(s.path)).map(s=><button className="panel" key={s.path} onClick={()=>void run('读取来源',async()=>{setPreview(await api('source.preview',{path:s.path}));})}><strong>{s.name}</strong><small>{s.path}</small><span>查看提取正文 ›</span></button>)}</div>{!lib.sources.some(s=>page.content.includes(s.path))&&<p className="muted">当前页面未匹配到库内资料路径。</p>}<h4>相关页面</h4><div className="related-chips">{page.links.filter(l=>! /^(raw|sources)\//.test(l)).map((l,i)=><button key={i} onClick={()=>void link(l)}>{l.split('/').pop()}</button>)}</div><small className="muted">更新于 {new Date(page.updated).toLocaleString('zh-CN')}</small></section><section className="backlinks"><h4><Icon name="link" size={16}/>链接到这里</h4>{lib.pages.filter(p=>p.path!==page.path&&p.links.some(l=>[page.path.slice(0,-3),page.path.slice(5,-3),page.path.split('/').pop()?.slice(0,-3)].includes(l.replace(/\.md$/,'')))).map(p=><button key={p.path} onClick={()=>openPage(p)}>{p.title} ↗</button>)}<p className="muted">关联会随着资料整理逐渐积累。</p></section></div>:<Empty title="从左侧选择一个页面" text="所有知识以 Markdown 保存，双链让想法彼此连接。"/>}</section>
@@ -211,9 +217,9 @@ function App() {
         <section className="history"><div className="section-title"><h3>保存与撤销记录</h3><span>每次修改都有迹可循</span></div>{lib.transactions.length?lib.transactions.map(t=><div className="history-row" key={t.id}><Icon name="clock" size={17}/><div><strong>{t.label.startsWith('整理任务 ')?'资料整理已保存':t.label}</strong><small>{new Date(t.date).toLocaleString('zh-CN')} · {t.paths.length} 个文件 · {t.status}</small></div>{t.status==='committed'&&<button className="text-button" onClick={()=>{if(window.confirm('撤销会恢复这次保存前的页面、索引和日志。确定撤销？'))void run('撤销保存',async()=>{setLib(await api('transaction.undo',{id:t.id}));setNotice('已恢复到本次保存前的状态');});}}>撤销本次保存</button>}</div>):<p className="muted">保存页面后，变更记录会出现在这里。</p>}</section>
       </main>}
 
-      {tab==='tasks'&&lib&&reviewId&&currentTask&&<Review key={reviewKey} task={currentTask} pages={demo?examplePages:lib.pages}
+      {tab==='tasks'&&(lib||demo)&&reviewId&&currentTask&&<Review key={reviewKey} task={currentTask} pages={demo?examplePages:lib!.pages} fromWelcome={!lib}
         changes={changes} demo={demo} dirty={draftDirty} busy={!!busy} update={updateChange}
-        back={()=>navigate('tasks')} reset={()=>openReview(exampleTask)}
+        back={()=>navigate(lib?'tasks':'home')} reset={()=>openReview(exampleTask)}
         render={renderMarkdown}
         save={()=>void run('保存草稿',async()=>{await saveDraft();setNotice('草稿已保存');})}
         commit={()=>void run('校验并保存',async()=>{
@@ -253,7 +259,7 @@ function App() {
         {settingsTab==='about'&&<section className="settings-card"><div className="theme-sample"><img className="logo" src="./zhiyu.png" alt=""/><div><h2>知隅 · LLM Wiki</h2><small>Windows 桌面客户端 · v{boot?.version} · MIT</small></div></div>
           <p>你的个人 Markdown 知识库。问答可以回到原文，AI 整理的草稿由你审阅后保存。</p>
           <p className="muted">文档、笔记和双链保存在你选择的本地目录中，Wiki 可用 Obsidian 或文本编辑器打开。使用云端模型时，相关内容会发送到你选择的服务。</p>
-          <p className="settings-footnote">手动下载安装更新。当前为未签名测试版，程序文件沿用 LLM Wiki.exe，已有配置无需迁移。</p></section>}
+          <UpdatePanel/><p className="settings-footnote">手动下载安装更新。当前为未签名测试版，程序文件沿用 LLM Wiki.exe，已有配置无需迁移。</p></section>}
       </main></div>}
 
         {preview&&<SourcePreview key={preview.path} preview={preview} citation={citation} onClose={()=>{setPreview(undefined);setCitation(undefined);}}/>}

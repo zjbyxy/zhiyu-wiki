@@ -1,6 +1,6 @@
 {
   "name": "llm-wiki-desktop",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": true,
   "description": "知隅 · LLM Wiki，本地优先的个人 Markdown 知识库",
   "author": "LLM Wiki",
@@ -29,7 +29,8 @@
     "test:vision": "node scripts/test-vision.mjs",
     "check:source": "node scripts/check-source.mjs",
     "check:history": "node scripts/check-source.mjs --history",
-    "test:release": "node --test scripts/release.test.mjs"
+    "test:release": "node --test scripts/release.test.mjs",
+    "test:setup": "node scripts/test-setup.mjs"
   },
   "dependencies": {
     "diff": "9.0.0",
@@ -61,7 +62,7 @@
     "appId": "local.llmwiki.desktop",
     "productName": "LLM Wiki",
     "directories": {
-      "output": "release-0.9.8"
+      "output": "release-0.9.9"
     },
     "files": [
       "dist/{index.html,app.js,app.css,zhiyu.png}",
@@ -84,7 +85,14 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "deleteAppDataOnUninstall": false,
-      "createDesktopShortcut": true
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "uninstallDisplayName": "知隅 · LLM Wiki",
+      "createStartMenuShortcut": true
     },
     "artifactName": "LLM-Wiki-${version}-${arch}-Setup.${ext}",
     "asarUnpack": [

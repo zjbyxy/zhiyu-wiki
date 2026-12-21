@@ -3,7 +3,9 @@
 <h1 align="center">知隅 · LLM Wiki</h1>
 
 <p align="center"><strong>问答能查到出处，笔记能带走。</strong><br>
-Windows x64 · 0.9.8 测试版 · 中文界面 · MIT</p>
+Windows x64 · 0.9.9 测试版 · 中文界面 · MIT</p>
+
+<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases">⬇ Windows x64 下载与版本列表</a></strong>　·　<a href="docs/windows.md">安装与升级指南</a><br>在 Assets 中找 x64-Setup.exe。仅有源码时，请等待安装包发布。</p>
 
 <p align="center"><a href="README.en.md">English</a> · <a href="#快速开始">快速开始</a> · <a href="docs/releases/v0.9.8.md">首发说明</a> · <a href="ROADMAP.md">路线图</a> · <a href="MODEL_PROVIDERS.md">模型配置</a> · <a href="PRIVACY.md">数据与隐私</a> · <a href="CHANGELOG.md">版本记录</a> · <a href="CONTRIBUTING.md">参与开发</a></p>
 
@@ -15,13 +17,13 @@ Windows x64 · 0.9.8 测试版 · 中文界面 · MIT</p>
 
 ## 快速开始
 
-**0.9.8 以源码测试版为首发目标。** 需要 Windows x64 和 Node.js 26。第一次使用请先[从源码运行](#安装与构建)。界面为简体中文，体验示例无需付费 API。
+**第一次打开**，点「离线体验审阅」就能查看草稿、差异和依据，无需建库或配置模型。安装版内置运行环境。选择[从源码运行](#安装与构建)时需要 Node.js 26。
 
 **先离线试用。** 打开客户端，选「用示例资料体验」，指定一个空文件夹。在「Wiki 知识库」打开「可追溯知识」，沿着双链进入「增量整理」。再到「整理与审阅」点「体验审阅示例」。这两步无需密钥，示例审阅不会写回知识库。
 
 **接入自己的资料。** 有兼容库时，选包含 `wiki/` 的上一级目录，首次建议使用副本。普通资料夹请先用另一个空目录建库，再从「文档管理」添加文件夹。确认导入后，新资料会复制到 `sources/`。
 
-**开始提问。** 到「设置 → 模型接入」选择预设或填写本机服务，确认发送范围后保存并测试。默认用关键词检索，向量模型可选。试着问「怎样让自己的笔记变成可追溯知识？」，点回答旁的编号核对证据。
+**开始提问。** 到「设置 → 模型接入」选择预设，或点击「检测本机 Ollama」选择已有的聊天模型，确认发送范围后保存并测试。默认用关键词检索，向量模型可选。试着问「怎样让自己的笔记变成可追溯知识？」，点回答旁的编号核对证据。
 
 <details>
 <summary>查看示例问答和引用面板</summary>
@@ -41,7 +43,7 @@ Windows x64 · 0.9.8 测试版 · 中文界面 · MIT</p>
 
 ## 安装与构建
 
-**测试安装包**　如果已有 `LLM-Wiki-0.9.8-x64-Setup.exe`，可先用 `Get-FileHash .\LLM-Wiki-0.9.8-x64-Setup.exe` 对照同版 `SHA256SUMS.txt`。当前安装包未签名，尚未完成干净 Windows 安装和升级验收。请仅使用可信来源。0.9.8 起使用中文名「知隅」。应用 ID、程序文件名和配置位置沿用 LLM Wiki。
+**测试安装包**　如果已有 `LLM-Wiki-0.9.9-x64-Setup.exe`，可先用 `Get-FileHash .\LLM-Wiki-0.9.9-x64-Setup.exe` 对照同版 `SHA256SUMS.txt`。当前安装包未签名，尚未完成干净 Windows 安装和升级验收。请仅使用可信来源。0.9.8 起使用中文名「知隅」。应用 ID、程序文件名和配置位置沿用 LLM Wiki。
 
 **从源码运行**　使用 Windows x64、Node.js 26 和 npm，在项目根目录执行以下命令。首次下载依赖和 Electron 运行时需要联网。
 

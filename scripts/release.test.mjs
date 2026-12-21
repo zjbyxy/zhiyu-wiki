@@ -74,7 +74,7 @@ test('窗口图标与 Windows 多尺寸图标来自同一份源文件',async()=>
 
 test('首页、路线图和首发说明中的本地链接均指向公开文件',()=>{
   const entries=publicFiles(process.cwd());
-  for(const name of ['README.md','README.en.md','ROADMAP.md','docs/releases/v0.9.8.md']){
+  for(const name of ['README.md','README.en.md','ROADMAP.md','docs/releases/v0.9.8.md','docs/windows.md']){
     const content=entries[name].toString('utf8');
     const links=content.matchAll(/(?:\]\(|(?:href|src)=")([^)"\s]+)/g);
     for(const [,href] of links){

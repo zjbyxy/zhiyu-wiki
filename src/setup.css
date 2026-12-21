@@ -1,0 +1,9 @@
+.welcome-actions,.setup-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.welcome-actions{margin:14px 0 20px}
+.welcome-actions .text-button,.setup-box .text-button{margin:0;padding:4px 0;color:#ffac69;font-size:13px}
+.setup-box{border:1px solid var(--border,#283446);background:#101722;border-radius:10px;padding:15px 17px;margin:14px 0;line-height:1.65;font-size:13px;color:#dce7f5}
+.setup-box h3,.setup-box p{margin:0 0 10px}
+.setup-box small,.setup-box p{display:block;color:#a6b8d0;font-size:12px;overflow-wrap:anywhere}
+.setup-box [role=status] p,.setup-box small{margin:8px 0}
+.setup-box .setup-row label{display:flex;align-items:center;gap:5px}
+.setup-row button{max-width:100%;white-space:normal;overflow-wrap:anywhere}

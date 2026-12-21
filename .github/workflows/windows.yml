@@ -8,7 +8,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +24,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run test:ui
+      - run: npm run test:setup
       - run: npm run test:chat
       - run: npm run test:graph
       - run: npm run test:backup
@@ -44,5 +45,20 @@ jobs:
       - run: node scripts/test-embeddings.mjs --packaged
       - run: node scripts/test-graph.mjs --packaged
       - run: node scripts/test-management.mjs --packaged
+      - name: Check out the published 0.9.8 source for upgrade tests
+        uses: actions/checkout@v4
+        with:
+          ref: 0116a6524e48a8c94b07610589f3b528f43a6292
+          repository: zjbyxy/zhiyu-wiki
+          path: .test-build/baseline
+          persist-credentials: false
+      - run: npm ci
+        working-directory: .test-build/baseline
+      - run: npm run dist
+        working-directory: .test-build/baseline
+      - name: Install, upgrade and uninstall on disposable Windows
+        shell: pwsh
+        run: ./scripts/test-install.ps1
+        timeout-minutes: 8
       # Validate locally on the runner. Keep unsigned installers and diagnostics out of artifacts.
       - run: npm run source:archive
