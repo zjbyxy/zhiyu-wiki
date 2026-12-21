@@ -1,0 +1,24 @@
+name: 问题反馈
+description: 用无敏感内容的步骤帮助复现问题
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传密钥、个人文档、完整数据库或 settings.json。安全漏洞请使用私密报告渠道。
+  - type: input
+    id: version
+    attributes:
+      label: 客户端版本与 Windows 版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤、预期结果与实际结果
+      description: 如需样本，请使用自己编写且可以公开的最小资料。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 可选脱敏诊断
+      description: 设置 → 数据与安全 → 导出脱敏诊断信息；分享前请检查内容。

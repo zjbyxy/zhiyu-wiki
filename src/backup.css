@@ -1,0 +1,17 @@
+.backup-panel .panel{margin-bottom:14px;padding:18px 20px}
+.backup-heading,.backup-progress div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.backup-heading strong{overflow-wrap:anywhere;color:#e1e9f6}
+.backup-heading svg,.backup-result .backup-heading strong{color:#62d6c0}
+.backup-heading span,.backup-panel .button-group span{font-size:11px;color:#95a9c1}
+.backup-panel small{display:block;font-size:11px;overflow-wrap:anywhere;line-height:1.65;margin-top:6px}
+.backup-panel .panel p{color:#b0c1d8;line-height:1.7;margin:12px 0}
+.backup-panel label{display:flex;align-items:center;gap:6px;font-size:12px}
+.backup-panel .button-group{margin-top:15px}
+.backup-panel .backup-result{border-color:#315957}
+.backup-result details{color:#f6b66e;font-size:12px;background:#2c251f;border-radius:6px;padding:10px}
+.backup-result summary{cursor:pointer}
+.backup-result details>div{max-height:100px;overflow:auto}
+.backup-progress{margin:auto;border:1px solid #405064;background:#151d29;color:#d6deeb;border-radius:10px;padding:22px;width:370px}
+.backup-progress::backdrop{background:#04070cac}
+.backup-progress progress{display:block;width:100%;margin:18px 0;accent-color:var(--teal)}
+.backup-progress div{justify-content:space-between;color:#97aec6}

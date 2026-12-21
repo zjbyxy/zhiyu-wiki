@@ -1,0 +1,117 @@
+{
+  "name": "llm-wiki-desktop",
+  "version": "0.9.8",
+  "private": true,
+  "description": "知隅 · LLM Wiki，本地优先的个人 Markdown 知识库",
+  "author": "LLM Wiki",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "test": "node scripts/test.mjs",
+    "test:ui": "node scripts/smoke.mjs",
+    "preview:docs": "node scripts/preview-docs.mjs",
+    "test:ui:browser": "node scripts/smoke.mjs --browser",
+    "test:packaged": "node scripts/smoke.mjs --packaged",
+    "dist": "npm run build && npm run notices && npm run check:source && electron-builder --win nsis --x64",
+    "test:graph": "node scripts/test-graph.mjs",
+    "bench:chat": "node scripts/benchmark-chat.mjs --check",
+    "test:chat": "node scripts/test-chat.mjs",
+    "test:scenarios": "node scripts/test-scenarios.mjs",
+    "test:backup": "node scripts/test-backup.mjs",
+    "test:import": "node scripts/test-import.mjs",
+    "notices": "node scripts/notices.mjs",
+    "source:archive": "npm run notices && npm run check:source && node scripts/source-archive.mjs",
+    "test:embeddings": "node scripts/test-embeddings.mjs",
+    "test:vision": "node scripts/test-vision.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "check:history": "node scripts/check-source.mjs --history",
+    "test:release": "node --test scripts/release.test.mjs"
+  },
+  "dependencies": {
+    "diff": "9.0.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "gray-matter": "4.0.3",
+    "@napi-rs/canvas": "1.2.1",
+    "fflate": "0.8.3",
+    "@xmldom/xmldom": "0.8.15"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/diff": "8.0.0",
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "playwright": "1.65.2",
+    "pdf-lib": "1.17.1",
+    "docx": "9.16.2"
+  },
+  "build": {
+    "appId": "local.llmwiki.desktop",
+    "productName": "LLM Wiki",
+    "directories": {
+      "output": "release-0.9.8"
+    },
+    "files": [
+      "dist/{index.html,app.js,app.css,zhiyu.png}",
+      "dist-electron/{main.js,preload.cjs,ocr.ps1}",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "PRIVACY.md"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "dist/zhiyu.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "installerIcon": "dist/zhiyu.ico",
+      "uninstallerIcon": "dist/zhiyu.ico",
+      "shortcutName": "知隅 · LLM Wiki",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true
+    },
+    "artifactName": "LLM-Wiki-${version}-${arch}-Setup.${ext}",
+    "asarUnpack": [
+      "dist-electron/ocr.ps1"
+    ],
+    "extraResources": [
+      {
+        "from": "example-library",
+        "to": "example-library",
+        "filter": [
+          "sources/知识整理入门.md",
+          "wiki/concepts/可追溯知识.md",
+          "wiki/concepts/增量整理.md",
+          "wiki/index.md",
+          "wiki/log.md",
+          "wiki/summaries/从资料到知识.md"
+        ]
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "overrides": {
+    "tar@^7.5.0": "8.1.10",
+    "semver@~7.7.3": "7.8.6",
+    "minimatch@^9.0.3": "11.0.19",
+    "minimatch@^10.2.5": "11.0.19"
+  }
+}

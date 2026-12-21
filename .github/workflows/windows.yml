@@ -1,0 +1,48 @@
+name: Windows build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run check:source
+      - run: npm run test:release
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:ui
+      - run: npm run test:chat
+      - run: npm run test:graph
+      - run: npm run test:backup
+      - run: npm run test:scenarios
+      - run: npm run test:import
+      - run: node scripts/test-providers.mjs
+      - run: npm run test:vision
+      - run: npm run test:embeddings
+      - run: node scripts/test-management.mjs
+      - run: npm run dist
+      - run: node scripts/smoke.mjs --packaged
+      - run: node scripts/test-chat.mjs --packaged
+      - run: node scripts/test-backup.mjs --packaged
+      - run: node scripts/test-scenarios.mjs --packaged
+      - run: node scripts/test-import.mjs --packaged
+      - run: node scripts/test-providers.mjs --packaged
+      - run: node scripts/test-vision.mjs --packaged
+      - run: node scripts/test-embeddings.mjs --packaged
+      - run: node scripts/test-graph.mjs --packaged
+      - run: node scripts/test-management.mjs --packaged
+      # Validate locally on the runner. Keep unsigned installers and diagnostics out of artifacts.
+      - run: npm run source:archive

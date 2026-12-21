@@ -1,0 +1,63 @@
+.rv-shell{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
+.rv-bar,.rv-tools,.rv-title,.rv-pager{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.rv-bar{padding:13px 20px;color:#9cacc3;border-bottom:1px solid var(--border);font-size:12px;flex-wrap:wrap}
+.rv-bar b,.rv-add,.rv-lines b{color:#5cd8bc}
+.rv-demo,.rv-update{color:#ffad64}
+.rv-demo{background:#34261d;border:1px solid #5a3b25;padding:5px 9px;border-radius:5px}
+.rv-blocked,.rv-omitted{background:#39232b;color:#ffbdc6;padding:10px 18px;font-size:12px;overflow-wrap:anywhere}
+.rv-blocked button{color:#ffbdc6;text-decoration:underline}
+.rv-omitted{background:#252830;color:#d4dce7}
+.rv-grid{display:grid;grid-template-columns:clamp(209px,20%,288px) minmax(0,1fr) clamp(265px,24%,380px);flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.rv-grid.rv-wide{grid-template-columns:clamp(209px,20%,288px) minmax(0,1fr)}
+.rv-list,.rv-main,.rv-body{display:flex;flex-direction:column;min-width:0;min-height:0}
+.rv-list,.rv-side{background:#111823;overflow-wrap:anywhere}
+.rv-list{border-right:1px solid var(--border)}
+.rv-filters{display:flex;flex-wrap:wrap;gap:5px;padding:14px 12px;border-bottom:1px solid var(--border)}
+.rv-filters button{padding:5px 8px;background:#1a2432;color:#aabbd0;font-size:11px;border:1px solid transparent;border-radius:5px}
+.rv-filters button[aria-pressed=true]{color:#ffad64;background:#34261e;border-color:#644029}
+.rv-rows{flex:1;overflow:auto;padding:9px}
+.rv-row{display:block;text-align:left;width:100%;padding:13px 10px;border-radius:7px;border:1px solid transparent;margin:0 0 4px;font-size:11px;color:#90a4bf}
+.rv-row:hover,.rv-source:hover{background:#1c2736}
+.rv-row[aria-current=true]{border-color:#69432d;background:#30251f}
+.rv-name{display:block;font-size:13px;font-weight:600;color:#dfe6f1;margin-bottom:8px;overflow-wrap:anywhere}
+.rv-row em{float:right;font-style:normal}
+.rv-row[aria-current=true] em{color:#ffc189}
+.rv-retry{padding:16px 0;border-top:1px solid var(--border)}
+.rv-title{padding:18px 20px 10px;overflow-wrap:anywhere}
+.rv-title h2{font-size:17px;margin:0 0 4px}
+.rv-shell small{font-size:11px;color:#92a5bf}
+.rv-tools{padding:6px 19px 14px;flex-wrap:wrap;gap:8px}
+.rv-lines{font:12px Consolas,monospace;color:#f29ca8;white-space:nowrap}
+.rv-lines b{margin-right:6px}
+.rv-body{border-top:1px solid var(--border);overflow:auto;flex:1}
+.rv-body>.editor.full{min-height:0;min-width:0;width:100%}
+.rv-body .diff pre{line-height:1.85;padding:9px 18px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-body .diff pre>span{color:inherit;opacity:.8;width:12px;flex:none}
+.rv-body .diff .added{background:#112924;border-left:2px solid #379a83;color:#bcdfd3}
+.rv-body .diff .removed{background:#331e27;border-left:2px solid #cc6474}
+.rv-side{border-left:1px solid var(--border);overflow:auto;min-width:0}
+.rv-side section{padding:17px;border-bottom:1px solid var(--border);font-size:12px}
+.rv-side h3{display:flex;gap:7px;align-items:center;font-size:13px;margin:0 0 11px}
+.rv-side h3 svg{color:var(--orange)}
+.rv-side button+h3{margin-top:18px}
+.rv-side p,.rv-side pre,.rv-compare pre{line-height:1.85;white-space:pre-wrap;color:#b7c6d9;margin:7px 0;font-family:inherit;overflow-wrap:anywhere}
+.rv-fold summary{padding:8px 18px;background:#192331;font-size:12px;color:#a4bedc;cursor:pointer}
+.rv-compare{padding:20px}
+.rv-source{background:#161f2d;border:1px solid var(--border);border-radius:7px;padding:12px;text-align:left;display:grid;gap:6px;margin-top:8px;width:100%;min-width:0;overflow-wrap:anywhere}
+.rv-source span,.rv-block strong{color:#61d1bd;font-size:11px}
+.rv-side .rv-note{border-left:2px solid #b97c3f;padding:5px 9px;color:#ebc599;background:#2a241e}
+.rv-side .rv-errors{background:#331f28}
+.rv-side .rv-errors p{color:#ffbdc6}
+.rv-side input{width:100%;margin:14px 0 8px}
+.rv-side summary{cursor:pointer;color:#efbe8b}
+.rv-block{border-top:1px solid var(--border);padding:12px 0}
+.rv-pager{margin:6px 0 12px}
+@container (max-width:1000px){
+  .rv-grid{grid-template-columns:164px minmax(0,1fr) 215px}
+  .rv-grid.rv-wide{grid-template-columns:164px minmax(0,1fr)}
+  .rv-rows,.rv-filters{padding:7px}
+  .rv-row{padding:10px 6px}
+  .rv-tools,.rv-title{padding-left:12px;padding-right:12px}
+  .rv-side section{padding:12px}
+  .rv-bar{padding:10px 12px;gap:8px}
+}
