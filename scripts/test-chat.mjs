@@ -40,7 +40,21 @@ try{
   };
  },root);
  const invoke=(method,args)=>page.evaluate(([m,a])=>window.wiki.invoke(m,a),[method,args]);
- const done=async()=>{for(let i=0;i<300;i++){const s=await invoke('intelligence.state');if(s.job?.status!=='running')return s;await page.waitForTimeout(100);}throw new Error('timeout');};
+ // The main process can finish before React replaces the streaming preview.
+ // Wait for the saved turn itself before interacting with details or citations.
+ const done=async(expectedQuestion)=>{
+  for(let i=0;i<300;i++){
+   const s=await invoke('intelligence.state');
+   if(s.job?.status!=='running'&&(!expectedQuestion||s.job?.status!=='completed'||s.answers[0]?.question===expectedQuestion)){
+    if(s.job?.status==='completed'&&s.answers.length){
+     await page.locator('.conversation-turn').last().getByRole('heading',{name:s.answers[0].question,exact:true,level:2}).waitFor();
+    }
+    return s;
+   }
+   await page.waitForTimeout(100);
+  }
+  throw new Error('Timed out waiting for chat completion');
+ };
  await page.getByRole('button',{name:'打开已有知识库',exact:true}).click();await page.getByRole('heading',{name:'从第一份资料开始',exact:true}).waitFor();
  await invoke('settings.save',{baseUrl:'http://localhost:12345/v1',model:'fixture',key:'',consent:true});
  const nav=page.getByRole('navigation',{name:'主导航'});await nav.getByRole('button',{name:'Agent 智能问答',exact:true}).click();
@@ -48,7 +62,7 @@ try{
  assert.equal(await style.inputValue(),'natural');
  await style.selectOption('professional');
  await page.getByRole('button',{name:'更新本地索引'}).click();await page.getByText(/本地索引 · 可检索/).waitFor();assert.equal((await application.evaluate(()=>globalThis.calls)).length,0);
- const send=async(q)=>{await page.getByLabel('问答输入').fill(q);await page.getByRole('button',{name:'发送',exact:true}).click();return done();};
+ const send=async(q)=>{await page.getByLabel('问答输入').fill(q);await page.getByRole('button',{name:'发送',exact:true}).click();return done(q);};
  let state=await send('检索方法有哪些？');assert.equal(state.job.status,'completed');const id=state.activeConversationId;
  await page.locator('.conversation-turn').waitFor();assert.equal(await page.getByLabel('问答输入').inputValue(),'');
  await fs.writeFile(source,'# 检索方法\n向量检索需要建立向量索引，有额外计算成本。');
