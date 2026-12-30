@@ -1,5 +1,12 @@
 # 知隅 · 版本记录
 
+## 0.9.10 架构解耦、领域检索预设与向量线程优化
+
+- 新增可插拔领域检索预设（`auto` 自动识别 / `general` 通用知识库 / `standards` 国家与行业标准），可在「设置 → 检索策略」按库切换，通用笔记与研究库不再触发建筑规范词表与国标条号特化拦截。
+- 大规模向量点积检索自动卸载至独立 `worker_threads` 线程执行，小批量保持 4 路展开内联计算，完整保留取消与损坏向量校验。
+- 拆分主进程 `electron/main.ts` 为按域组织的 `electron/ipc/*` 模块，拆分前端 `src/main.tsx` 为独立组件；引入 Biome 全库格式化与 CI 检查门禁。
+- 开发环境 Node.js 门槛放宽至 `>=22.14.0`（支持 LTS），新增 `npm run doctor` 环境自检，并参数化 CI 升级基线。[Windows x64 测试安装包](https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.10/LLM-Wiki-0.9.10-x64-Setup.exe)尚未签名。
+
 ## 0.9.9 Windows 安装体验测试版
 
 - 安装和卸载向导改为简体中文，提示先保存工作、退出旧版和单独存放知识库。检测到客户端仍在运行时可重试或取消。

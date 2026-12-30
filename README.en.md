@@ -3,11 +3,11 @@
 <h1 align="center">Zhiyu · LLM Wiki</h1>
 
 <p align="center">Personal knowledge in Markdown, with answers you can trace back to your files.<br>
-Windows x64 · 0.9.9 beta · Simplified Chinese UI · MIT</p>
+Windows x64 · 0.9.10 beta · Simplified Chinese UI · MIT</p>
 
-<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.9/LLM-Wiki-0.9.9-x64-Setup.exe">Download for Windows x64 · 0.9.9 Beta</a></strong> · <a href="docs/windows.md">Installation guide (Chinese)</a></p>
+<p align="center"><strong><a href="https://github.com/zjbyxy/zhiyu-wiki/releases/download/v0.9.10/LLM-Wiki-0.9.10-x64-Setup.exe">Download for Windows x64 · 0.9.10 Beta</a></strong> · <a href="docs/windows.md">Installation guide (Chinese)</a></p>
 
-See the [release notes and SHA-256 checksums](https://github.com/zjbyxy/zhiyu-wiki/releases/tag/v0.9.9) and [third-party notices](licenses/DISTRIBUTION.md). Test installers are unsigned. Keep your library outside the installation directory and back it up before upgrading. Use Settings → About to check manually for updates.
+See the [release notes and SHA-256 checksums](https://github.com/zjbyxy/zhiyu-wiki/releases/tag/v0.9.10) and [third-party notices](licenses/DISTRIBUTION.md). Test installers are unsigned. Keep your library outside the installation directory and back it up before upgrading. Use Settings → About to check manually for updates.
 
 [中文首页](README.md) · [Release notes](docs/releases/v0.9.8.md) · [Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
