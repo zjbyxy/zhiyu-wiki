@@ -262,8 +262,13 @@ Word 页眉、脚注、文本框、修订、复杂嵌套表格及原始排版未
 
 ```json
 [
-  {"question":"某个概念的定义是什么？","expectedPaths":["wiki/concepts/概念.md"],"keywords":["关键术语"],"expectRefusal":false},
-  {"question":"一个库中完全未收录的问题","expectedPaths":[],"expectRefusal":true}
+  {
+    "question": "某个概念的定义是什么？",
+    "expectedPaths": ["wiki/concepts/概念.md"],
+    "keywords": ["关键术语"],
+    "expectRefusal": false
+  },
+  { "question": "一个库中完全未收录的问题", "expectedPaths": [], "expectRefusal": true }
 ]
 ```
 

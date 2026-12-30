@@ -8,15 +8,15 @@
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
-    "build": "tsc --noEmit && node scripts/build.mjs",
+    "build": "tsc --noEmit \u0026\u0026 node scripts/build.mjs",
     "start": "electron .",
-    "dev": "npm run build && electron .",
+    "dev": "npm run build \u0026\u0026 electron .",
     "test": "node scripts/test.mjs",
     "test:ui": "node scripts/smoke.mjs",
     "preview:docs": "node scripts/preview-docs.mjs",
     "test:ui:browser": "node scripts/smoke.mjs --browser",
     "test:packaged": "node scripts/smoke.mjs --packaged",
-    "dist": "npm run build && npm run notices && npm run check:source && electron-builder --win nsis --x64 --publish never",
+    "dist": "npm run build \u0026\u0026 npm run notices \u0026\u0026 npm run check:source \u0026\u0026 electron-builder --win nsis --x64 --publish never",
     "test:graph": "node scripts/test-graph.mjs",
     "bench:chat": "node scripts/benchmark-chat.mjs --check",
     "test:chat": "node scripts/test-chat.mjs",
@@ -24,39 +24,44 @@
     "test:backup": "node scripts/test-backup.mjs",
     "test:import": "node scripts/test-import.mjs",
     "notices": "node scripts/notices.mjs",
-    "source:archive": "npm run notices && npm run check:source && node scripts/source-archive.mjs",
+    "source:archive": "npm run notices \u0026\u0026 npm run check:source \u0026\u0026 node scripts/source-archive.mjs",
     "test:embeddings": "node scripts/test-embeddings.mjs",
     "test:vision": "node scripts/test-vision.mjs",
     "check:source": "node scripts/check-source.mjs",
     "check:history": "node scripts/check-source.mjs --history",
     "test:release": "node --test scripts/release.test.mjs",
-    "test:setup": "node scripts/test-setup.mjs"
+    "test:setup": "node scripts/test-setup.mjs",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "check": "biome check ."
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@xmldom/xmldom": "0.8.15",
     "diff": "9.0.0",
+    "fflate": "0.8.3",
+    "gray-matter": "4.0.3",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
-    "remark-gfm": "4.0.1",
-    "gray-matter": "4.0.3",
-    "@napi-rs/canvas": "1.2.1",
-    "fflate": "0.8.3",
-    "@xmldom/xmldom": "0.8.15"
+    "remark-gfm": "4.0.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/diff": "8.0.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@types/diff": "8.0.0",
+    "docx": "9.16.2",
     "electron": "45.6.0",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "typescript": "7.0.2",
-    "tsx": "4.23.15",
-    "playwright": "1.65.2",
     "pdf-lib": "1.17.1",
-    "docx": "9.16.2"
+    "playwright": "1.65.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
   },
   "build": {
     "appId": "local.llmwiki.desktop",
@@ -127,7 +132,7 @@
     ]
   },
   "engines": {
-    "node": ">=26.0.0"
+    "node": "\u003e=26.0.0"
   },
   "overrides": {
     "tar@^7.5.0": "8.1.10",

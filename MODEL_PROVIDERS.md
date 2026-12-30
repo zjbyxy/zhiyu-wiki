@@ -2,13 +2,13 @@
 
 预设核对日期：2026-12-05。点击服务商后同时填写服务地址和模型名称，输入该平台的 API 密钥、确认发送说明，再点击“保存并测试连接”。服务商可能调整模型可用性，账号权限和余额也会影响连接；模型名称仍可手动编辑。
 
-| 服务商 | API 基础地址 | 默认模型 | 官方资料 |
-|---|---|---|---|
-| DeepSeek | `https://api.deepseek.com` | `deepseek-flash` | [API 文档](https://api-docs.deepseek.com/) |
-| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | [百炼兼容接口](https://help.aliyun.com/en/model-studio/compatibility-of-openai-with-dashscope) |
-| Kimi | `https://api.moonshot.cn/v1` | `kimi-k3.1-pro` | [开放平台接入](https://platform.kimi.com/docs/get-api-key) |
-| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-5.4` | [兼容接口文档](https://docs.bigmodel.cn/cn/guide/develop/openai/introduction) |
-| MiniMax | `https://api.minimax.cn/v1` | `MiniMax-M3.1-Flash` | [兼容接口文档](https://platform.minimax.cn/docs/api-reference/text-openai-api) |
+| 服务商   | API 基础地址                                        | 默认模型             | 官方资料                                                                                       |
+| -------- | --------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
+| DeepSeek | `https://api.deepseek.com`                          | `deepseek-flash`     | [API 文档](https://api-docs.deepseek.com/)                                                     |
+| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus`          | [百炼兼容接口](https://help.aliyun.com/en/model-studio/compatibility-of-openai-with-dashscope) |
+| Kimi     | `https://api.moonshot.cn/v1`                        | `kimi-k3.1-pro`      | [开放平台接入](https://platform.kimi.com/docs/get-api-key)                                     |
+| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4`              | `glm-5.4`            | [兼容接口文档](https://docs.bigmodel.cn/cn/guide/develop/openai/introduction)                  |
+| MiniMax  | `https://api.minimax.cn/v1`                         | `MiniMax-M3.1-Flash` | [兼容接口文档](https://platform.minimax.cn/docs/api-reference/text-openai-api)                 |
 
 千问使用北京地域密钥；其他预设同样采用国内平台接口。国际站密钥或编程套餐的专用地址不应与这些通用接口混用，可选择“自定义”填写对应地址。
 

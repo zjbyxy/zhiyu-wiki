@@ -2,139 +2,139 @@
 
 由 package-lock.json 及本机已安装生产依赖生成。平台可选依赖是否随包分发以实际安装包为准；Electron 运行时的 LICENSE 与 LICENSES.chromium.html 由打包工具随运行时提供。没有采集私人知识库文件。
 
-| 包 | 版本 | 声明许可 | 状态 |
-| --- | --- | --- | --- |
-| @napi-rs/canvas | 1.2.1 | MIT | 已安装 |
-| @napi-rs/canvas-android-arm64 | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-darwin-arm64 | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-darwin-x64 | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-arm-gnueabihf | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-arm64-gnu | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-arm64-musl | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-riscv64-gnu | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-x64-gnu | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-linux-x64-musl | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-win32-arm64-msvc | 1.2.1 | MIT | 平台可选依赖，未安装 |
-| @napi-rs/canvas-win32-x64-msvc | 1.2.1 | MIT | 见同版本 @napi-rs/canvas 及 WINDOWS-NOTICES.txt |
-| @types/debug | 4.1.13 | MIT | 已安装 |
-| @types/estree | 1.0.11 | MIT | 已安装 |
-| @types/estree-jsx | 1.0.5 | MIT | 已安装 |
-| @types/hast | 3.0.5 | MIT | 已安装 |
-| @types/mdast | 4.0.4 | MIT | 已安装 |
-| @types/ms | 2.1.0 | MIT | 已安装 |
-| @types/react | 19.3.3 | MIT | 已安装 |
-| @types/unist | 3.0.3 | MIT | 已安装 |
-| @ungap/structured-clone | 1.4.0 | ISC | 已安装 |
-| @xmldom/xmldom | 0.8.15 | MIT | 已安装 |
-| bail | 2.0.2 | MIT | 已安装 |
-| ccount | 2.0.1 | MIT | 已安装 |
-| character-entities | 2.0.2 | MIT | 已安装 |
-| character-entities-html4 | 2.1.0 | MIT | 已安装 |
-| character-entities-legacy | 3.0.0 | MIT | 已安装 |
-| character-reference-invalid | 2.0.1 | MIT | 已安装 |
-| comma-separated-tokens | 2.0.3 | MIT | 已安装 |
-| csstype | 3.2.4 | MIT | 已安装 |
-| debug | 4.4.3 | MIT | 已安装 |
-| decode-named-character-reference | 1.3.0 | MIT | 已安装 |
-| dequal | 2.0.3 | MIT | 已安装 |
-| devlop | 1.1.0 | MIT | 已安装 |
-| diff | 9.0.0 | BSD-3-Clause | 已安装 |
-| escape-string-regexp | 5.0.0 | MIT | 已安装 |
-| esprima | 4.0.1 | BSD-2-Clause | 已安装 |
-| estree-util-is-identifier-name | 3.0.0 | MIT | 已安装 |
-| extend | 3.0.2 | MIT | 已安装 |
-| extend-shallow | 2.0.1 | MIT | 已安装 |
-| fflate | 0.8.3 | MIT | 已安装 |
-| gray-matter | 4.0.3 | MIT | 已安装 |
-| argparse | 1.0.10 | MIT | 已安装 |
-| js-yaml | 3.15.2 | MIT | 已安装 |
-| sprintf-js | 1.0.3 | BSD-3-Clause | 已安装 |
-| hast-util-to-jsx-runtime | 2.3.7 | MIT | 已安装 |
-| hast-util-whitespace | 3.0.0 | MIT | 已安装 |
-| html-url-attributes | 3.0.1 | MIT | 已安装 |
-| inline-style-parser | 0.2.9 | MIT | 已安装 |
-| is-alphabetical | 2.0.1 | MIT | 已安装 |
-| is-alphanumerical | 2.0.1 | MIT | 已安装 |
-| is-decimal | 2.0.1 | MIT | 已安装 |
-| is-extendable | 0.1.1 | MIT | 已安装 |
-| is-hexadecimal | 2.0.1 | MIT | 已安装 |
-| is-plain-obj | 4.1.0 | MIT | 已安装 |
-| kind-of | 6.0.3 | MIT | 已安装 |
-| longest-streak | 3.1.0 | MIT | 已安装 |
-| markdown-table | 3.1.0 | MIT | 已安装 |
-| mdast-util-find-and-replace | 3.0.5 | MIT | 已安装 |
-| mdast-util-from-markdown | 2.1.0 | MIT | 已安装 |
-| mdast-util-gfm | 3.1.0 | MIT | 已安装 |
-| mdast-util-gfm-autolink-literal | 2.1.2 | MIT | 已安装 |
-| mdast-util-gfm-footnote | 2.1.0 | MIT | 已安装 |
-| mdast-util-gfm-strikethrough | 2.0.1 | MIT | 已安装 |
-| mdast-util-gfm-table | 2.0.1 | MIT | 已安装 |
-| mdast-util-gfm-task-list-item | 2.0.1 | MIT | 已安装 |
-| mdast-util-mdx-expression | 2.0.1 | MIT | 已安装 |
-| mdast-util-mdx-jsx | 3.2.2 | MIT | 已安装 |
-| mdast-util-mdxjs-esm | 2.0.1 | MIT | 已安装 |
-| mdast-util-phrasing | 4.1.0 | MIT | 已安装 |
-| mdast-util-to-hast | 13.2.2 | MIT | 已安装 |
-| mdast-util-to-markdown | 2.2.5 | MIT | 已安装 |
-| mdast-util-to-string | 4.0.0 | MIT | 已安装 |
-| micromark | 4.0.3 | MIT | 已安装 |
-| micromark-core-commonmark | 2.0.4 | MIT | 已安装 |
-| micromark-extension-gfm | 3.0.0 | MIT | 已安装 |
-| micromark-extension-gfm-autolink-literal | 2.1.0 | MIT | 已安装 |
-| micromark-extension-gfm-footnote | 2.1.0 | MIT | 已安装 |
-| micromark-extension-gfm-strikethrough | 2.1.0 | MIT | 已安装 |
-| micromark-extension-gfm-table | 2.1.2 | MIT | 已安装 |
-| micromark-extension-gfm-tagfilter | 2.0.0 | MIT | 已安装 |
-| micromark-extension-gfm-task-list-item | 2.1.0 | MIT | 已安装 |
-| micromark-factory-destination | 2.0.1 | MIT | 已安装 |
-| micromark-factory-label | 2.0.1 | MIT | 已安装 |
-| micromark-factory-space | 2.1.0 | MIT | 已安装 |
-| micromark-factory-title | 2.0.1 | MIT | 已安装 |
-| micromark-factory-whitespace | 2.0.1 | MIT | 已安装 |
-| micromark-util-character | 2.1.1 | MIT | 已安装 |
-| micromark-util-chunked | 2.0.1 | MIT | 已安装 |
-| micromark-util-classify-character | 2.0.1 | MIT | 已安装 |
-| micromark-util-combine-extensions | 2.0.1 | MIT | 已安装 |
-| micromark-util-decode-numeric-character-reference | 2.0.2 | MIT | 已安装 |
-| micromark-util-decode-string | 2.0.1 | MIT | 已安装 |
-| micromark-util-edit-map | 1.0.0 | MIT | 已安装 |
-| micromark-util-encode | 2.0.1 | MIT | 已安装 |
-| micromark-util-html-tag-name | 2.0.1 | MIT | 已安装 |
-| micromark-util-normalize-identifier | 2.0.1 | MIT | 已安装 |
-| micromark-util-resolve-all | 2.0.1 | MIT | 已安装 |
-| micromark-util-sanitize-uri | 2.0.1 | MIT | 已安装 |
-| micromark-util-subtokenize | 2.1.0 | MIT | 已安装 |
-| micromark-util-symbol | 2.0.1 | MIT | 已安装 |
-| micromark-util-types | 2.0.3 | MIT | 已安装 |
-| ms | 2.1.3 | MIT | 已安装 |
-| parse-entities | 4.0.2 | MIT | 已安装 |
-| @types/unist | 2.0.11 | MIT | 已安装 |
-| pdfjs-dist | 6.5.438 | Apache-2.0 | 已安装 |
-| property-information | 7.2.0 | MIT | 已安装 |
-| react | 19.3.1 | MIT | 已安装 |
-| react-dom | 19.3.1 | MIT | 已安装 |
-| react-markdown | 10.1.0 | MIT | 已安装 |
-| remark-gfm | 4.0.1 | MIT | 已安装 |
-| remark-parse | 11.0.0 | MIT | 已安装 |
-| remark-rehype | 11.1.2 | MIT | 已安装 |
-| remark-stringify | 11.0.0 | MIT | 已安装 |
-| scheduler | 0.28.0 | MIT | 已安装 |
-| section-matter | 1.0.0 | MIT | 已安装 |
-| space-separated-tokens | 2.0.2 | MIT | 已安装 |
-| stringify-entities | 4.0.5 | MIT | 已安装 |
-| strip-bom-string | 1.0.0 | MIT | 已安装 |
-| style-to-object | 2.0.2 | MIT | 已安装 |
-| trim-lines | 3.0.1 | MIT | 已安装 |
-| trough | 2.2.0 | MIT | 已安装 |
-| unified | 11.0.5 | MIT | 已安装 |
-| unist-util-is | 6.0.1 | MIT | 已安装 |
-| unist-util-position | 5.0.0 | MIT | 已安装 |
-| unist-util-stringify-position | 4.0.0 | MIT | 已安装 |
-| unist-util-visit | 5.2.0 | MIT | 已安装 |
-| unist-util-visit-parents | 6.1.0 | MIT | 已安装 |
-| vfile | 6.0.3 | MIT | 已安装 |
-| vfile-message | 4.0.4 | MIT | 已安装 |
-| zwitch | 2.0.4 | MIT | 已安装 |
+| 包                                                | 版本    | 声明许可     | 状态                                            |
+| ------------------------------------------------- | ------- | ------------ | ----------------------------------------------- |
+| @napi-rs/canvas                                   | 1.2.1   | MIT          | 已安装                                          |
+| @napi-rs/canvas-android-arm64                     | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-darwin-arm64                      | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-darwin-x64                        | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-arm-gnueabihf               | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-arm64-gnu                   | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-arm64-musl                  | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-riscv64-gnu                 | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-x64-gnu                     | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-linux-x64-musl                    | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-win32-arm64-msvc                  | 1.2.1   | MIT          | 平台可选依赖，未安装                            |
+| @napi-rs/canvas-win32-x64-msvc                    | 1.2.1   | MIT          | 见同版本 @napi-rs/canvas 及 WINDOWS-NOTICES.txt |
+| @types/debug                                      | 4.1.13  | MIT          | 已安装                                          |
+| @types/estree                                     | 1.0.11  | MIT          | 已安装                                          |
+| @types/estree-jsx                                 | 1.0.5   | MIT          | 已安装                                          |
+| @types/hast                                       | 3.0.5   | MIT          | 已安装                                          |
+| @types/mdast                                      | 4.0.4   | MIT          | 已安装                                          |
+| @types/ms                                         | 2.1.0   | MIT          | 已安装                                          |
+| @types/react                                      | 19.3.3  | MIT          | 已安装                                          |
+| @types/unist                                      | 3.0.3   | MIT          | 已安装                                          |
+| @ungap/structured-clone                           | 1.4.0   | ISC          | 已安装                                          |
+| @xmldom/xmldom                                    | 0.8.15  | MIT          | 已安装                                          |
+| bail                                              | 2.0.2   | MIT          | 已安装                                          |
+| ccount                                            | 2.0.1   | MIT          | 已安装                                          |
+| character-entities                                | 2.0.2   | MIT          | 已安装                                          |
+| character-entities-html4                          | 2.1.0   | MIT          | 已安装                                          |
+| character-entities-legacy                         | 3.0.0   | MIT          | 已安装                                          |
+| character-reference-invalid                       | 2.0.1   | MIT          | 已安装                                          |
+| comma-separated-tokens                            | 2.0.3   | MIT          | 已安装                                          |
+| csstype                                           | 3.2.4   | MIT          | 已安装                                          |
+| debug                                             | 4.4.3   | MIT          | 已安装                                          |
+| decode-named-character-reference                  | 1.3.0   | MIT          | 已安装                                          |
+| dequal                                            | 2.0.3   | MIT          | 已安装                                          |
+| devlop                                            | 1.1.0   | MIT          | 已安装                                          |
+| diff                                              | 9.0.0   | BSD-3-Clause | 已安装                                          |
+| escape-string-regexp                              | 5.0.0   | MIT          | 已安装                                          |
+| esprima                                           | 4.0.1   | BSD-2-Clause | 已安装                                          |
+| estree-util-is-identifier-name                    | 3.0.0   | MIT          | 已安装                                          |
+| extend                                            | 3.0.2   | MIT          | 已安装                                          |
+| extend-shallow                                    | 2.0.1   | MIT          | 已安装                                          |
+| fflate                                            | 0.8.3   | MIT          | 已安装                                          |
+| gray-matter                                       | 4.0.3   | MIT          | 已安装                                          |
+| argparse                                          | 1.0.10  | MIT          | 已安装                                          |
+| js-yaml                                           | 3.15.2  | MIT          | 已安装                                          |
+| sprintf-js                                        | 1.0.3   | BSD-3-Clause | 已安装                                          |
+| hast-util-to-jsx-runtime                          | 2.3.7   | MIT          | 已安装                                          |
+| hast-util-whitespace                              | 3.0.0   | MIT          | 已安装                                          |
+| html-url-attributes                               | 3.0.1   | MIT          | 已安装                                          |
+| inline-style-parser                               | 0.2.9   | MIT          | 已安装                                          |
+| is-alphabetical                                   | 2.0.1   | MIT          | 已安装                                          |
+| is-alphanumerical                                 | 2.0.1   | MIT          | 已安装                                          |
+| is-decimal                                        | 2.0.1   | MIT          | 已安装                                          |
+| is-extendable                                     | 0.1.1   | MIT          | 已安装                                          |
+| is-hexadecimal                                    | 2.0.1   | MIT          | 已安装                                          |
+| is-plain-obj                                      | 4.1.0   | MIT          | 已安装                                          |
+| kind-of                                           | 6.0.3   | MIT          | 已安装                                          |
+| longest-streak                                    | 3.1.0   | MIT          | 已安装                                          |
+| markdown-table                                    | 3.1.0   | MIT          | 已安装                                          |
+| mdast-util-find-and-replace                       | 3.0.5   | MIT          | 已安装                                          |
+| mdast-util-from-markdown                          | 2.1.0   | MIT          | 已安装                                          |
+| mdast-util-gfm                                    | 3.1.0   | MIT          | 已安装                                          |
+| mdast-util-gfm-autolink-literal                   | 2.1.2   | MIT          | 已安装                                          |
+| mdast-util-gfm-footnote                           | 2.1.0   | MIT          | 已安装                                          |
+| mdast-util-gfm-strikethrough                      | 2.0.1   | MIT          | 已安装                                          |
+| mdast-util-gfm-table                              | 2.0.1   | MIT          | 已安装                                          |
+| mdast-util-gfm-task-list-item                     | 2.0.1   | MIT          | 已安装                                          |
+| mdast-util-mdx-expression                         | 2.0.1   | MIT          | 已安装                                          |
+| mdast-util-mdx-jsx                                | 3.2.2   | MIT          | 已安装                                          |
+| mdast-util-mdxjs-esm                              | 2.0.1   | MIT          | 已安装                                          |
+| mdast-util-phrasing                               | 4.1.0   | MIT          | 已安装                                          |
+| mdast-util-to-hast                                | 13.2.2  | MIT          | 已安装                                          |
+| mdast-util-to-markdown                            | 2.2.5   | MIT          | 已安装                                          |
+| mdast-util-to-string                              | 4.0.0   | MIT          | 已安装                                          |
+| micromark                                         | 4.0.3   | MIT          | 已安装                                          |
+| micromark-core-commonmark                         | 2.0.4   | MIT          | 已安装                                          |
+| micromark-extension-gfm                           | 3.0.0   | MIT          | 已安装                                          |
+| micromark-extension-gfm-autolink-literal          | 2.1.0   | MIT          | 已安装                                          |
+| micromark-extension-gfm-footnote                  | 2.1.0   | MIT          | 已安装                                          |
+| micromark-extension-gfm-strikethrough             | 2.1.0   | MIT          | 已安装                                          |
+| micromark-extension-gfm-table                     | 2.1.2   | MIT          | 已安装                                          |
+| micromark-extension-gfm-tagfilter                 | 2.0.0   | MIT          | 已安装                                          |
+| micromark-extension-gfm-task-list-item            | 2.1.0   | MIT          | 已安装                                          |
+| micromark-factory-destination                     | 2.0.1   | MIT          | 已安装                                          |
+| micromark-factory-label                           | 2.0.1   | MIT          | 已安装                                          |
+| micromark-factory-space                           | 2.1.0   | MIT          | 已安装                                          |
+| micromark-factory-title                           | 2.0.1   | MIT          | 已安装                                          |
+| micromark-factory-whitespace                      | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-character                          | 2.1.1   | MIT          | 已安装                                          |
+| micromark-util-chunked                            | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-classify-character                 | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-combine-extensions                 | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-decode-numeric-character-reference | 2.0.2   | MIT          | 已安装                                          |
+| micromark-util-decode-string                      | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-edit-map                           | 1.0.0   | MIT          | 已安装                                          |
+| micromark-util-encode                             | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-html-tag-name                      | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-normalize-identifier               | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-resolve-all                        | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-sanitize-uri                       | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-subtokenize                        | 2.1.0   | MIT          | 已安装                                          |
+| micromark-util-symbol                             | 2.0.1   | MIT          | 已安装                                          |
+| micromark-util-types                              | 2.0.3   | MIT          | 已安装                                          |
+| ms                                                | 2.1.3   | MIT          | 已安装                                          |
+| parse-entities                                    | 4.0.2   | MIT          | 已安装                                          |
+| @types/unist                                      | 2.0.11  | MIT          | 已安装                                          |
+| pdfjs-dist                                        | 6.5.438 | Apache-2.0   | 已安装                                          |
+| property-information                              | 7.2.0   | MIT          | 已安装                                          |
+| react                                             | 19.3.1  | MIT          | 已安装                                          |
+| react-dom                                         | 19.3.1  | MIT          | 已安装                                          |
+| react-markdown                                    | 10.1.0  | MIT          | 已安装                                          |
+| remark-gfm                                        | 4.0.1   | MIT          | 已安装                                          |
+| remark-parse                                      | 11.0.0  | MIT          | 已安装                                          |
+| remark-rehype                                     | 11.1.2  | MIT          | 已安装                                          |
+| remark-stringify                                  | 11.0.0  | MIT          | 已安装                                          |
+| scheduler                                         | 0.28.0  | MIT          | 已安装                                          |
+| section-matter                                    | 1.0.0   | MIT          | 已安装                                          |
+| space-separated-tokens                            | 2.0.2   | MIT          | 已安装                                          |
+| stringify-entities                                | 4.0.5   | MIT          | 已安装                                          |
+| strip-bom-string                                  | 1.0.0   | MIT          | 已安装                                          |
+| style-to-object                                   | 2.0.2   | MIT          | 已安装                                          |
+| trim-lines                                        | 3.0.1   | MIT          | 已安装                                          |
+| trough                                            | 2.2.0   | MIT          | 已安装                                          |
+| unified                                           | 11.0.5  | MIT          | 已安装                                          |
+| unist-util-is                                     | 6.0.1   | MIT          | 已安装                                          |
+| unist-util-position                               | 5.0.0   | MIT          | 已安装                                          |
+| unist-util-stringify-position                     | 4.0.0   | MIT          | 已安装                                          |
+| unist-util-visit                                  | 5.2.0   | MIT          | 已安装                                          |
+| unist-util-visit-parents                          | 6.1.0   | MIT          | 已安装                                          |
+| vfile                                             | 6.0.3   | MIT          | 已安装                                          |
+| vfile-message                                     | 4.0.4   | MIT          | 已安装                                          |
+| zwitch                                            | 2.0.4   | MIT          | 已安装                                          |
 
 ## @napi-rs/canvas 1.2.1 — LICENSE
 
@@ -4200,149 +4200,149 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 来源为 @napi-rs/canvas-win32-x64-msvc 的 sbom.cdx.json。清单可能包含构建工具，不等于最终静态链接清单。补充核对的依据及组件正文见 DISTRIBUTION.md 和 WINDOWS-NOTICES.txt。
 
-| 组件 | 版本 | 许可声明 |
-| --- | --- | --- |
-| skia.win32-x64-msvc.node | — | 平台包 MIT，含下列第三方组件（补充核对） |
-| allocator-api2 | 0.2.21 | MIT OR Apache-2.0 |
-| anstyle | 1.0.14 | MIT OR Apache-2.0（补充核对） |
-| anyhow | 1.0.104 | MIT OR Apache-2.0 |
-| base64-simd | 0.8.0 | MIT |
-| bitflags | 2.13.2 | MIT OR Apache-2.0 |
-| bumpalo | 3.20.3 | MIT OR Apache-2.0 |
-| bytemuck | 1.25.2 | Zlib OR Apache-2.0 OR MIT |
-| bytemuck_derive | 1.12.1 | Zlib OR Apache-2.0 OR MIT |
-| canvas | 0.1.0 | MIT（补充核对） |
-| cc | 1.11.0 | MIT OR Apache-2.0 |
-| cfb | 0.14.0 | MIT |
-| cfg-if | 1.0.5 | MIT OR Apache-2.0 |
-| clap | 4.6.7 | MIT OR Apache-2.0（补充核对） |
-| clap_builder | 4.6.7 | MIT OR Apache-2.0（补充核对） |
-| clap_lex | 1.1.1 | MIT OR Apache-2.0（补充核对） |
-| cmake | 0.1.58 | MIT OR Apache-2.0 |
-| codespan-reporting | 0.13.1 | Apache-2.0 |
-| color_quant | 1.1.0 | MIT |
-| convert_case | 0.12.0 | MIT |
-| crc32fast | 1.5.4 | MIT OR Apache-2.0 |
-| cssparser | 0.38.0 | MPL-2.0 |
-| cssparser-macros | 0.7.1 | MPL-2.0 |
-| ctor | 1.0.13 | Apache-2.0 OR MIT |
-| cxx | 1.0.205 | MIT OR Apache-2.0 |
-| cxx-build | 1.0.205 | MIT OR Apache-2.0 |
-| cxxbridge-cmd | 1.0.205 | MIT OR Apache-2.0（补充核对） |
-| cxxbridge-flags | 1.0.205 | MIT OR Apache-2.0 |
-| cxxbridge-macro | 1.0.205 | MIT OR Apache-2.0 |
-| derive_more | 2.1.1 | MIT |
-| derive_more-impl | 2.1.1 | MIT |
-| dtoa | 1.0.11 | MIT OR Apache-2.0 |
-| dtoa-short | 0.3.5 | MPL-2.0 |
-| equivalent | 1.0.3 | Apache-2.0 OR MIT |
-| fastrand | 2.5.0 | Apache-2.0 OR MIT |
-| find-msvc-tools | 0.1.15 | MIT OR Apache-2.0 |
-| fnv | 1.0.7 | Apache-2.0 / MIT |
-| foldhash | 0.2.0 | Zlib |
-| font-types | 0.12.6 | MIT OR Apache-2.0 |
-| futures | 0.3.34 | MIT OR Apache-2.0 |
-| futures-channel | 0.3.34 | MIT OR Apache-2.0 |
-| futures-core | 0.3.34 | MIT OR Apache-2.0 |
-| futures-executor | 0.3.34 | MIT OR Apache-2.0 |
-| futures-io | 0.3.34 | MIT OR Apache-2.0 |
-| futures-macro | 0.3.34 | MIT OR Apache-2.0 |
-| futures-sink | 0.3.34 | MIT OR Apache-2.0 |
-| futures-task | 0.3.34 | MIT OR Apache-2.0 |
-| futures-util | 0.3.34 | MIT OR Apache-2.0 |
-| gif | 0.14.2 | MIT OR Apache-2.0 |
-| hashbrown | 0.17.1 | MIT OR Apache-2.0 |
-| hermit-abi | 0.5.3 | MIT OR Apache-2.0 |
-| imagesize | 0.15.0 | MIT |
-| indexmap | 2.14.2 | Apache-2.0 OR MIT |
-| infer | 0.22.0 | MIT |
-| itoa | 1.0.18 | MIT OR Apache-2.0 |
-| js-sys | 0.3.107 | MIT OR Apache-2.0 |
-| libaom-sys | 0.18.1+libaom.3.15.3 | BSD-2-Clause |
-| libavif | 0.15.0 | BSD-2-Clause |
-| libavif-sys | 0.18.0+libavif.1.4.2 | BSD-2-Clause |
-| libc | 0.2.191 | MIT OR Apache-2.0 |
-| libloading | 0.9.0 | ISC |
-| libmimalloc-sys2 | 0.1.65 | MIT |
-| link-cplusplus | 1.0.12 | MIT OR Apache-2.0 |
-| log | 0.4.35 | MIT OR Apache-2.0 |
-| memchr | 2.8.3 | Unlicense OR MIT |
-| mimalloc-safe | 0.1.69 | MIT |
-| napi | 3.16.1 | MIT |
-| napi-build | 2.6.0 | MIT |
-| napi-derive | 3.7.0 | MIT |
-| napi-derive-backend | 7.0.0 | MIT |
-| napi-sys | 3.4.1 | MIT |
-| new_debug_unreachable | 1.0.6 | MIT |
-| nohash-hasher | 0.2.0 | Apache-2.0 OR MIT |
-| num_cpus | 1.17.0 | MIT OR Apache-2.0 |
-| once_cell | 1.21.4 | MIT OR Apache-2.0 |
-| outref | 0.5.2 | MIT |
-| phf | 0.14.0 | MIT |
-| phf_generator | 0.14.0 | MIT |
-| phf_macros | 0.14.0 | MIT |
-| phf_shared | 0.14.0 | MIT |
-| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT |
-| precomputed-hash | 0.1.1 | MIT |
-| proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
-| quote | 1.0.47 | MIT OR Apache-2.0 |
-| read-fonts | 0.45.0 | MIT OR Apache-2.0 |
-| roxmltree | 0.21.2 | MIT OR Apache-2.0 |
-| rustc-hash | 2.1.3 | Apache-2.0 OR MIT |
-| rustc_version | 0.4.1 | MIT OR Apache-2.0 |
-| rustversion | 1.0.23 | MIT OR Apache-2.0 |
-| scratch | 1.0.9 | MIT OR Apache-2.0 |
-| selectors | 0.43.0 | MPL-2.0 |
-| semver | 1.0.28 | MIT OR Apache-2.0 |
-| serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 |
-| servo_arc | 0.6.0 | MIT OR Apache-2.0 |
-| shlex | 2.0.1 | MIT OR Apache-2.0 |
-| siphasher | 1.0.4 | MIT OR Apache-2.0 |
-| skia-fontations | 0.0.0 | BSD-3-Clause（Skia 源码）（补充核对） |
-| skrifa | 0.48.0 | MIT OR Apache-2.0 |
-| slab | 0.4.12 | MIT |
-| smallvec | 1.16.4 | MIT OR Apache-2.0 |
-| stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 |
-| strsim | 0.11.1 | MIT（补充核对） |
-| syn | 2.0.119 | MIT OR Apache-2.0 |
-| syn | 3.0.9 | MIT OR Apache-2.0 |
-| synstructure | 0.14.0 | MIT |
-| termcolor | 1.4.1 | Unlicense OR MIT |
-| thiserror | 2.0.21 | MIT OR Apache-2.0 |
-| thiserror-impl | 2.0.21 | MIT OR Apache-2.0 |
-| tokio | 1.54.1 | MIT |
-| tokio-stream | 0.1.19 | MIT |
-| unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
-| unicode-segmentation | 1.13.3 | MIT OR Apache-2.0 |
-| unicode-width | 0.2.3 | MIT OR Apache-2.0 |
-| uuid | 1.29.0 | Apache-2.0 OR MIT |
-| vsimd | 0.8.0 | MIT |
-| wasm-bindgen | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro-support | 0.2.130 | MIT OR Apache-2.0 |
-| wasm-bindgen-shared | 0.2.130 | MIT OR Apache-2.0 |
-| web-time | 1.1.0 | MIT OR Apache-2.0 |
-| weezl | 0.1.12 | MIT OR Apache-2.0 |
-| winapi-util | 0.1.11 | Unlicense OR MIT |
-| windows-link | 0.2.1 | MIT OR Apache-2.0 |
-| windows-sys | 0.61.2 | MIT OR Apache-2.0 |
-| yoke | 0.8.4 | Unicode-3.0 |
-| yoke-derive | 0.8.4 | Unicode-3.0 |
-| zerofrom | 0.1.8 | Unicode-3.0 |
-| zerofrom-derive | 0.1.8 | Unicode-3.0 |
-| zmij | 1.0.23 | MIT |
-| expat | 6154446fccefbf3ca644894f598969113b0c7bcd | MIT |
-| freetype | 264b5fbf5b912b39f98d038bf75d39be0a73f21b | FTL |
-| brotli | 6d03dfbedda1615c4cba1211f8d81735575209c8 | MIT |
-| harfbuzz | 9cb1fee51069b206effb4736e443b038d230789d | MIT |
-| icu | d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738 | ICU |
-| libjxl | 332feb17d17311c748445f7ee75c4fb55cc38530 | BSD-3-Clause |
-| highway | 457c891775a7397bdb0376bb1031e6e027af1c48 | Apache-2.0 |
-| libjpeg-turbo | e14cbfaa85529d47f9f55b0f104a579c1061f9ad | BSD-3-Clause AND IJG AND Zlib |
-| libpng | d5515b5b8be3901aac04e5bd8bd5c89f287bcd33 | libpng-2.0 |
-| libwebp | 845d5476a866141ba35ac133f856fa62f0b7445f | BSD-3-Clause |
-| wuffs | e3f919ccfe3ef542cfc983a82146070258fb57f8 | Apache-2.0 |
-| zlib | 646b7f569718921d7d4b5b8e22572ff6c76f2596 | Zlib |
+| 组件                       | 版本                                     | 许可声明                                 |
+| -------------------------- | ---------------------------------------- | ---------------------------------------- |
+| skia.win32-x64-msvc.node   | —                                        | 平台包 MIT，含下列第三方组件（补充核对） |
+| allocator-api2             | 0.2.21                                   | MIT OR Apache-2.0                        |
+| anstyle                    | 1.0.14                                   | MIT OR Apache-2.0（补充核对）            |
+| anyhow                     | 1.0.104                                  | MIT OR Apache-2.0                        |
+| base64-simd                | 0.8.0                                    | MIT                                      |
+| bitflags                   | 2.13.2                                   | MIT OR Apache-2.0                        |
+| bumpalo                    | 3.20.3                                   | MIT OR Apache-2.0                        |
+| bytemuck                   | 1.25.2                                   | Zlib OR Apache-2.0 OR MIT                |
+| bytemuck_derive            | 1.12.1                                   | Zlib OR Apache-2.0 OR MIT                |
+| canvas                     | 0.1.0                                    | MIT（补充核对）                          |
+| cc                         | 1.11.0                                   | MIT OR Apache-2.0                        |
+| cfb                        | 0.14.0                                   | MIT                                      |
+| cfg-if                     | 1.0.5                                    | MIT OR Apache-2.0                        |
+| clap                       | 4.6.7                                    | MIT OR Apache-2.0（补充核对）            |
+| clap_builder               | 4.6.7                                    | MIT OR Apache-2.0（补充核对）            |
+| clap_lex                   | 1.1.1                                    | MIT OR Apache-2.0（补充核对）            |
+| cmake                      | 0.1.58                                   | MIT OR Apache-2.0                        |
+| codespan-reporting         | 0.13.1                                   | Apache-2.0                               |
+| color_quant                | 1.1.0                                    | MIT                                      |
+| convert_case               | 0.12.0                                   | MIT                                      |
+| crc32fast                  | 1.5.4                                    | MIT OR Apache-2.0                        |
+| cssparser                  | 0.38.0                                   | MPL-2.0                                  |
+| cssparser-macros           | 0.7.1                                    | MPL-2.0                                  |
+| ctor                       | 1.0.13                                   | Apache-2.0 OR MIT                        |
+| cxx                        | 1.0.205                                  | MIT OR Apache-2.0                        |
+| cxx-build                  | 1.0.205                                  | MIT OR Apache-2.0                        |
+| cxxbridge-cmd              | 1.0.205                                  | MIT OR Apache-2.0（补充核对）            |
+| cxxbridge-flags            | 1.0.205                                  | MIT OR Apache-2.0                        |
+| cxxbridge-macro            | 1.0.205                                  | MIT OR Apache-2.0                        |
+| derive_more                | 2.1.1                                    | MIT                                      |
+| derive_more-impl           | 2.1.1                                    | MIT                                      |
+| dtoa                       | 1.0.11                                   | MIT OR Apache-2.0                        |
+| dtoa-short                 | 0.3.5                                    | MPL-2.0                                  |
+| equivalent                 | 1.0.3                                    | Apache-2.0 OR MIT                        |
+| fastrand                   | 2.5.0                                    | Apache-2.0 OR MIT                        |
+| find-msvc-tools            | 0.1.15                                   | MIT OR Apache-2.0                        |
+| fnv                        | 1.0.7                                    | Apache-2.0 / MIT                         |
+| foldhash                   | 0.2.0                                    | Zlib                                     |
+| font-types                 | 0.12.6                                   | MIT OR Apache-2.0                        |
+| futures                    | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-channel            | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-core               | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-executor           | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-io                 | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-macro              | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-sink               | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-task               | 0.3.34                                   | MIT OR Apache-2.0                        |
+| futures-util               | 0.3.34                                   | MIT OR Apache-2.0                        |
+| gif                        | 0.14.2                                   | MIT OR Apache-2.0                        |
+| hashbrown                  | 0.17.1                                   | MIT OR Apache-2.0                        |
+| hermit-abi                 | 0.5.3                                    | MIT OR Apache-2.0                        |
+| imagesize                  | 0.15.0                                   | MIT                                      |
+| indexmap                   | 2.14.2                                   | Apache-2.0 OR MIT                        |
+| infer                      | 0.22.0                                   | MIT                                      |
+| itoa                       | 1.0.18                                   | MIT OR Apache-2.0                        |
+| js-sys                     | 0.3.107                                  | MIT OR Apache-2.0                        |
+| libaom-sys                 | 0.18.1+libaom.3.15.3                     | BSD-2-Clause                             |
+| libavif                    | 0.15.0                                   | BSD-2-Clause                             |
+| libavif-sys                | 0.18.0+libavif.1.4.2                     | BSD-2-Clause                             |
+| libc                       | 0.2.191                                  | MIT OR Apache-2.0                        |
+| libloading                 | 0.9.0                                    | ISC                                      |
+| libmimalloc-sys2           | 0.1.65                                   | MIT                                      |
+| link-cplusplus             | 1.0.12                                   | MIT OR Apache-2.0                        |
+| log                        | 0.4.35                                   | MIT OR Apache-2.0                        |
+| memchr                     | 2.8.3                                    | Unlicense OR MIT                         |
+| mimalloc-safe              | 0.1.69                                   | MIT                                      |
+| napi                       | 3.16.1                                   | MIT                                      |
+| napi-build                 | 2.6.0                                    | MIT                                      |
+| napi-derive                | 3.7.0                                    | MIT                                      |
+| napi-derive-backend        | 7.0.0                                    | MIT                                      |
+| napi-sys                   | 3.4.1                                    | MIT                                      |
+| new_debug_unreachable      | 1.0.6                                    | MIT                                      |
+| nohash-hasher              | 0.2.0                                    | Apache-2.0 OR MIT                        |
+| num_cpus                   | 1.17.0                                   | MIT OR Apache-2.0                        |
+| once_cell                  | 1.21.4                                   | MIT OR Apache-2.0                        |
+| outref                     | 0.5.2                                    | MIT                                      |
+| phf                        | 0.14.0                                   | MIT                                      |
+| phf_generator              | 0.14.0                                   | MIT                                      |
+| phf_macros                 | 0.14.0                                   | MIT                                      |
+| phf_shared                 | 0.14.0                                   | MIT                                      |
+| pin-project-lite           | 0.2.17                                   | Apache-2.0 OR MIT                        |
+| precomputed-hash           | 0.1.1                                    | MIT                                      |
+| proc-macro2                | 1.0.107                                  | MIT OR Apache-2.0                        |
+| quote                      | 1.0.47                                   | MIT OR Apache-2.0                        |
+| read-fonts                 | 0.45.0                                   | MIT OR Apache-2.0                        |
+| roxmltree                  | 0.21.2                                   | MIT OR Apache-2.0                        |
+| rustc-hash                 | 2.1.3                                    | Apache-2.0 OR MIT                        |
+| rustc_version              | 0.4.1                                    | MIT OR Apache-2.0                        |
+| rustversion                | 1.0.23                                   | MIT OR Apache-2.0                        |
+| scratch                    | 1.0.9                                    | MIT OR Apache-2.0                        |
+| selectors                  | 0.43.0                                   | MPL-2.0                                  |
+| semver                     | 1.0.28                                   | MIT OR Apache-2.0                        |
+| serde                      | 1.0.229                                  | MIT OR Apache-2.0                        |
+| serde_core                 | 1.0.229                                  | MIT OR Apache-2.0                        |
+| serde_derive               | 1.0.229                                  | MIT OR Apache-2.0                        |
+| serde_json                 | 1.0.154                                  | MIT OR Apache-2.0                        |
+| servo_arc                  | 0.6.0                                    | MIT OR Apache-2.0                        |
+| shlex                      | 2.0.1                                    | MIT OR Apache-2.0                        |
+| siphasher                  | 1.0.4                                    | MIT OR Apache-2.0                        |
+| skia-fontations            | 0.0.0                                    | BSD-3-Clause（Skia 源码）（补充核对）    |
+| skrifa                     | 0.48.0                                   | MIT OR Apache-2.0                        |
+| slab                       | 0.4.12                                   | MIT                                      |
+| smallvec                   | 1.16.4                                   | MIT OR Apache-2.0                        |
+| stable_deref_trait         | 1.2.1                                    | MIT OR Apache-2.0                        |
+| strsim                     | 0.11.1                                   | MIT（补充核对）                          |
+| syn                        | 2.0.119                                  | MIT OR Apache-2.0                        |
+| syn                        | 3.0.9                                    | MIT OR Apache-2.0                        |
+| synstructure               | 0.14.0                                   | MIT                                      |
+| termcolor                  | 1.4.1                                    | Unlicense OR MIT                         |
+| thiserror                  | 2.0.21                                   | MIT OR Apache-2.0                        |
+| thiserror-impl             | 2.0.21                                   | MIT OR Apache-2.0                        |
+| tokio                      | 1.54.1                                   | MIT                                      |
+| tokio-stream               | 0.1.19                                   | MIT                                      |
+| unicode-ident              | 1.0.27                                   | (MIT OR Apache-2.0) AND Unicode-3.0      |
+| unicode-segmentation       | 1.13.3                                   | MIT OR Apache-2.0                        |
+| unicode-width              | 0.2.3                                    | MIT OR Apache-2.0                        |
+| uuid                       | 1.29.0                                   | Apache-2.0 OR MIT                        |
+| vsimd                      | 0.8.0                                    | MIT                                      |
+| wasm-bindgen               | 0.2.130                                  | MIT OR Apache-2.0                        |
+| wasm-bindgen-macro         | 0.2.130                                  | MIT OR Apache-2.0                        |
+| wasm-bindgen-macro-support | 0.2.130                                  | MIT OR Apache-2.0                        |
+| wasm-bindgen-shared        | 0.2.130                                  | MIT OR Apache-2.0                        |
+| web-time                   | 1.1.0                                    | MIT OR Apache-2.0                        |
+| weezl                      | 0.1.12                                   | MIT OR Apache-2.0                        |
+| winapi-util                | 0.1.11                                   | Unlicense OR MIT                         |
+| windows-link               | 0.2.1                                    | MIT OR Apache-2.0                        |
+| windows-sys                | 0.61.2                                   | MIT OR Apache-2.0                        |
+| yoke                       | 0.8.4                                    | Unicode-3.0                              |
+| yoke-derive                | 0.8.4                                    | Unicode-3.0                              |
+| zerofrom                   | 0.1.8                                    | Unicode-3.0                              |
+| zerofrom-derive            | 0.1.8                                    | Unicode-3.0                              |
+| zmij                       | 1.0.23                                   | MIT                                      |
+| expat                      | 6154446fccefbf3ca644894f598969113b0c7bcd | MIT                                      |
+| freetype                   | 264b5fbf5b912b39f98d038bf75d39be0a73f21b | FTL                                      |
+| brotli                     | 6d03dfbedda1615c4cba1211f8d81735575209c8 | MIT                                      |
+| harfbuzz                   | 9cb1fee51069b206effb4736e443b038d230789d | MIT                                      |
+| icu                        | d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738 | ICU                                      |
+| libjxl                     | 332feb17d17311c748445f7ee75c4fb55cc38530 | BSD-3-Clause                             |
+| highway                    | 457c891775a7397bdb0376bb1031e6e027af1c48 | Apache-2.0                               |
+| libjpeg-turbo              | e14cbfaa85529d47f9f55b0f104a579c1061f9ad | BSD-3-Clause AND IJG AND Zlib            |
+| libpng                     | d5515b5b8be3901aac04e5bd8bd5c89f287bcd33 | libpng-2.0                               |
+| libwebp                    | 845d5476a866141ba35ac133f856fa62f0b7445f | BSD-3-Clause                             |
+| wuffs                      | e3f919ccfe3ef542cfc983a82146070258fb57f8 | Apache-2.0                               |
+| zlib                       | 646b7f569718921d7d4b5b8e22572ff6c76f2596 | Zlib                                     |
