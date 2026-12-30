@@ -17,7 +17,6 @@ import crypto from 'node:crypto';
 import { wantsOverview, overviewMatches } from './overview';
 import { selectEvidence } from './evidence';
 import {
-  localChoices,
   clarification,
   supportedChoices,
   resolveChoice,
@@ -27,7 +26,7 @@ import {
 import { PassageIndex, type Corpus } from './passage-index';
 import { clauseLookup, comparisonPlan } from './clauses';
 import { compareEvidence, comparisonGap } from './compare-clauses';
-import { retrievalTopic } from './relevance';
+import { getDomainProfile, isDomainProfileId } from './domain-profiles';
 import { identifierQuery, lookupText, MAX_CHUNKS } from './retrieval';
 export { terms, rankChunks } from './retrieval';
 import { Library, hash } from './library';
@@ -64,6 +63,8 @@ export function validateOptions(value: any): RetrievalOptions {
     throw new Error('检索设置无效：Top-K 为 1–20，至少选择一个范围');
   if (value.engine !== undefined && !['keyword', 'hybrid'].includes(value.engine))
     throw new Error('无效检索引擎');
+  if (value.domain !== undefined && !isDomainProfileId(value.domain))
+    throw new Error('无效领域预设');
   dictionary(value.synonyms);
   return {
     synonyms: value.synonyms || '',
@@ -72,7 +73,8 @@ export function validateOptions(value: any): RetrievalOptions {
     wiki: value.wiki,
     sources: value.sources,
     ocr: value.ocr,
-    engine: value.engine || 'keyword'
+    engine: value.engine || 'keyword',
+    domain: value.domain || 'auto'
   };
 }
 export function retrievalMetrics(expected: string[], retrieved: string[]) {
@@ -273,7 +275,8 @@ export class Intelligence {
       vectorCandidates: 0
     };
     query = lookupText(query);
-    const plan = comparisonPlan(query, options.topK);
+    const profile = getDomainProfile(options.domain);
+    const plan = profile.enableClauseLookup ? comparisonPlan(query, options.topK) : undefined;
     if (plan) {
       const started = performance.now();
       const evidence = await compareEvidence(corpus, plan, options.topK, signal, focus);
@@ -283,9 +286,9 @@ export class Intelligence {
       if (plan.issue) warnings.push(plan.issue);
       return { evidence, warnings, trace };
     }
-    const topic = retrievalTopic(query, options.synonyms);
+    const topic = profile.resolveTopic(query, options.synonyms);
     trace.topic = topic?.terms;
-    const clause = clauseLookup(query);
+    const clause = profile.enableClauseLookup ? clauseLookup(query) : undefined;
     trace.clause = clause?.label;
     const identifier = identifierQuery(query);
     const matches = (c: Evidence) =>
@@ -616,8 +619,12 @@ export class Intelligence {
       grounded,
       refused: false
     };
-    const clause = grounded ? clauseLookup(searchQuery) : undefined;
-    const plan = grounded ? comparisonPlan(searchQuery, this.options.topK) : undefined;
+    const profile = getDomainProfile(this.options.domain);
+    const clause = grounded && profile.enableClauseLookup ? clauseLookup(searchQuery) : undefined;
+    const plan =
+      grounded && profile.enableClauseLookup
+        ? comparisonPlan(searchQuery, this.options.topK)
+        : undefined;
     const incomplete = (message: string) => {
       // Never leave an unsupported streamed comparison in the saved turn.
       if (live) live.text = '';
@@ -668,7 +675,8 @@ export class Intelligence {
       result.refused = true;
       return result;
     }
-    const choices = grounded && !compare && !plan ? localChoices(searchQuery, evidence) : [];
+    const choices =
+      grounded && !compare && !plan ? profile.localChoices(searchQuery, evidence) : [];
     if (choices.length)
       return Object.assign(result, clarification(choices), { model: '本地场景识别' });
     const append = live?.stream

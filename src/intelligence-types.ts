@@ -1,5 +1,7 @@
 import type { RetrievalTrace } from './embedding-types';
+export type DomainProfileId = 'auto' | 'general' | 'standards';
 export type RetrievalOptions = {
+  domain?: DomainProfileId;
   synonyms?: string;
   mode: 'auto' | 'always' | 'never';
   topK: number;
@@ -9,6 +11,7 @@ export type RetrievalOptions = {
   engine?: 'keyword' | 'hybrid';
 };
 export const defaultRetrieval: RetrievalOptions = {
+  domain: 'auto',
   mode: 'always',
   topK: 8,
   wiki: true,

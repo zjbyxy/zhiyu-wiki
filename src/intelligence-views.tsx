@@ -472,6 +472,27 @@ export function IntelligenceSettings({
             RAG、智能体、净宽等常用表达，自定义分组优先。只扩展本地检索，原问题保持不变。
           </p>
           <label className="field">
+            领域检索预设
+            <select
+              aria-label="领域检索预设"
+              disabled={busy}
+              value={draft.domain || 'auto'}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  domain: e.target.value as 'auto' | 'general' | 'standards'
+                })
+              }
+            >
+              <option value="auto">自动识别（默认）</option>
+              <option value="general">通用知识库（无领域偏向）</option>
+              <option value="standards">国家与行业标准（GB/JGJ 与建筑规范）</option>
+            </select>
+          </label>
+          <p className="muted">
+            通用知识库模式会关闭建筑词表、场景追问与国标条号特化拦截，适合任意个人笔记与研究资料。
+          </p>
+          <label className="field">
             检索方式
             <select
               aria-label="检索方式"
