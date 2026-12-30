@@ -49,6 +49,8 @@ _内置审阅示例。两份笔记对整理时间有不同建议，草稿把两�
 
 ```powershell
 npm ci
+npm run doctor
+npm run check
 npm run build
 npm start
 ```
@@ -115,11 +117,14 @@ React + TypeScript → 受限 IPC → Electron 主进程
 
 ## 开发与验证
 
-本版使用 Windows x64、Node.js 26 和 npm。
+本版面向 Windows x64，开发环境需 Node.js >=22.14（支持内置
+ode:sqlite，CI 在 Node.js 26 上验证）与 npm。
 
 ```powershell
 npm ci
 node node_modules/electron/install.js  # 若 npm 没有执行 Electron 下载脚本
+npm run doctor
+npm run check
 npm run build
 npm start
 npm test

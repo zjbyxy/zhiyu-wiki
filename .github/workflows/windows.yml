@@ -3,8 +3,16 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: "Commit SHA or tag for upgrade compatibility baseline"
+        required: false
+        default: "0116a6524e48a8c94b07610589f3b528f43a6292"
+        type: string
 permissions:
   contents: read
+env:
+  BASELINE_REF: ${{ inputs.baseline_ref || '0116a6524e48a8c94b07610589f3b528f43a6292' }}
 jobs:
   windows:
     runs-on: windows-latest
@@ -18,7 +26,9 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run doctor
       - run: npm run check:source
+      - run: npm run check
       - run: npm run test:release
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
@@ -46,10 +56,10 @@ jobs:
       - run: node scripts/test-embeddings.mjs --packaged
       - run: node scripts/test-graph.mjs --packaged
       - run: node scripts/test-management.mjs --packaged
-      - name: Check out the published 0.9.8 source for upgrade tests
+      - name: Check out the baseline source for upgrade tests
         uses: actions/checkout@v4
         with:
-          ref: 0116a6524e48a8c94b07610589f3b528f43a6292
+          ref: ${{ env.BASELINE_REF }}
           repository: zjbyxy/zhiyu-wiki
           path: .test-build/baseline
           persist-credentials: false

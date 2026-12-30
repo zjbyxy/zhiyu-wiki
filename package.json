@@ -34,7 +34,8 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
-    "check": "biome check ."
+    "check": "biome check .",
+    "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",
@@ -132,7 +133,7 @@
     ]
   },
   "engines": {
-    "node": "\u003e=26.0.0"
+    "node": "\u003e=22.14.0"
   },
   "overrides": {
     "tar@^7.5.0": "8.1.10",
