@@ -69,6 +69,7 @@
     "electron/updates.ts",
     "electron/vector-catalog.ts",
     "electron/vector-index.ts",
+    "electron/vector-scorer.ts",
     "electron/vision-cache.ts",
     "electron/vision.ts",
     "electron/visual-assets.ts",
@@ -179,6 +180,7 @@
     "tests/scenarios.test.ts",
     "tests/updates.test.ts",
     "tests/vector-update.test.ts",
+    "tests/vector-worker.test.ts",
     "tests/vision.test.ts",
     "tsconfig.json"
   ],

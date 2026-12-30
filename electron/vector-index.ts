@@ -1,4 +1,5 @@
 import { endianness, freemem, totalmem } from 'node:os';
+import { VectorScorer } from './vector-scorer';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chunkKey, inMemory, vectorInput, type Slot, type Catalog } from './vector-catalog';
 import { EmbeddingRateLimit } from './embeddings';
@@ -121,11 +122,14 @@ export class VectorIndex {
     }
   }
   private recent?: Scan;
+  private scorer = new VectorScorer();
   release() {
     this.recent = undefined;
+    this.scorer.dispose();
   }
   clear() {
     this.recent = undefined;
+    this.scorer.dispose();
     this.lib.db.exec('DELETE FROM vector_chunks;DELETE FROM vector_legacy_inputs;');
   }
 
@@ -300,7 +304,7 @@ export class VectorIndex {
     scan: Scan,
     stride: number,
     signal: AbortSignal,
-    visit?: (matrix: Float32Array, start: number, end: number) => void,
+    visit?: (matrix: Float32Array, start: number, end: number) => void | Promise<void>,
     idle?: () => boolean
   ) {
     const {
@@ -326,7 +330,7 @@ export class VectorIndex {
         matrix = loadBlock(read, fp, keys.slice(start, end), stride);
         if (end <= capacity) blocks[block] = matrix;
       }
-      visit?.(matrix, start, end);
+      if (visit) await visit(matrix, start, end);
       if (performance.now() - yielded >= 6) {
         await new Promise<void>((resolve) => setImmediate(resolve));
         yielded = performance.now();
@@ -359,11 +363,11 @@ export class VectorIndex {
     const candidates: Candidate[] = [],
       wiki: Candidate[] = [];
     // Keep only the best passages, including distinct citations for a shared vector.
-    await this.scanBlocks(scan, stride, signal, (matrix, start, end) => {
-      for (let j = start, offset = 0; j < end; j++, offset += stride) {
-        let score = 0;
-        for (let i = 0; i < stride; i++) score += normalized[i] * matrix[offset + i];
-        if (!Number.isFinite(score)) throw new Error('向量缓存数值无效，请清除后重建');
+    const queryVec = new Float32Array(normalized);
+    await this.scanBlocks(scan, stride, signal, async (matrix, start, end) => {
+      const scores = await this.scorer.scoreBlock(queryVec, matrix, stride, end - start, signal);
+      for (let j = start, row = 0; j < end; j++, row++) {
+        const score = scores[row];
         if (score > 0 && topK > 0)
           for (const entry of groups[j]) {
             offer(candidates, topK, entry.id, score);
